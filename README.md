@@ -1,6 +1,6 @@
 ![I build jigs. Shop Drawing 001](./banner.svg)
 
-### Principal Engineering Manager · Identity & Security
+### Principal Engineering Manager · Identity & Security · DeFi
 
 In woodworking, a **jig** is the tool you build once so the hundredth cut comes out as true as the first. That's the job as I see it: build the systems (teams, tooling, agent fleets) that make good work repeatable.
 
