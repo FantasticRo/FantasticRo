@@ -1,11 +1,11 @@
 {
   "run": 1,
-  "turn": 1,
+  "turn": 2,
   "sector": 1,
   "status": "PLAYING",
   "px": 1,
-  "py": 1,
-  "cmp": 80,
+  "py": 2,
+  "cmp": 78,
   "max_cmp": 100,
   "ptch": 3,
   "thrt": 10,
@@ -166,12 +166,21 @@
     },
     "firewall_open": false
   },
-  "last_actor": "",
+  "last_actor": "FantasticRo",
   "log": [
-    "RUN #001 ONLINE: SECTOR 1 (PERIMETER INGRESS).",
     "OBJECTIVE: RECOVER [BUS] MODULE & PATCH ACTIVE VULNS.",
-    "OPERATOR @FANTASTICRO INITIALIZED DECK."
+    "OPERATOR @FANTASTICRO INITIALIZED DECK.",
+    "@FANTASTICRO STEPPED S TO (1,2)."
   ],
-  "recent_moves": [],
-  "leaderboard": {}
+  "recent_moves": [
+    {
+      "turn": "2",
+      "actor": "FantasticRo",
+      "action": "MOVE S",
+      "sector": "S1"
+    }
+  ],
+  "leaderboard": {
+    "FantasticRo": 1
+  }
 }

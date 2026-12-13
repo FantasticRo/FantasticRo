@@ -27,9 +27,9 @@ In woodworking, a **jig** is the tool you build once so the hundredth cut comes 
 
 <sub>**RUN #001** · Sector `1/4` (PERIMETER INGRESS) · Status: **`PLAYING`**. Anyone can play the next turn: click an active command below, then click <b>Submit new issue</b>.</sub>
 
-![Cyberdeck Vulnerability Run](./cyberdeck-board.svg?run=1&turn=1)
+![Cyberdeck Vulnerability Run](./cyberdeck-board.svg?run=1&turn=2)
 
-**MOVE:** `[N]` · [**`[S]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CS%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2AS%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · [**`[E]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CE%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2AE%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · `[W]` &nbsp;|&nbsp; **TACTICAL:** [**`[SCAN]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CSCAN%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2ASCAN%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · `[PATCH]` · `[EXPLOIT]` · [**`[SNAP]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CSNAP%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2ASNAP%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.)
+**MOVE:** [**`[N]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CN%7C1%7C2&body=Execute+Cyberdeck+command+%2A%2AN%2A%2A+on+Run+%23001+%28Turn+2%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · [**`[S]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CS%7C1%7C2&body=Execute+Cyberdeck+command+%2A%2AS%2A%2A+on+Run+%23001+%28Turn+2%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · `[E]` · `[W]` &nbsp;|&nbsp; **TACTICAL:** [**`[SCAN]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CSCAN%7C1%7C2&body=Execute+Cyberdeck+command+%2A%2ASCAN%2A%2A+on+Run+%23001+%28Turn+2%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · `[PATCH]` · `[EXPLOIT]` · [**`[SNAP]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CSNAP%7C1%7C2&body=Execute+Cyberdeck+command+%2A%2ASNAP%2A%2A+on+Run+%23001+%28Turn+2%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.)
 
 <details>
 <summary><sub><b>Field Manual, Sprite Legend &amp; Operator Ledger</b></sub></summary>
@@ -44,8 +44,8 @@ In woodworking, a **jig** is the tool you build once so the hundredth cut comes 
 
 | Turn | Sector | Action | Operator |
 | :--- | :--- | :--- | :--- |
-| `1` | `S1` | **DECK ONLINE** | System |
+| `2` | `S1` | **MOVE S** | [@FantasticRo](https://github.com/FantasticRo) |
 
-**Top Operators:** _Be the first operator on the ledger._
+**Top Operators:** [@FantasticRo](https://github.com/FantasticRo) (`1`)
 </details>
 <!-- CYBERDECK-GAME:END -->
