@@ -1,9 +1,9 @@
 {
   "game": "zero-day-strike",
   "run": 1,
-  "turn": 4,
+  "turn": 5,
   "status": "HUNTING",
-  "shots": 3,
+  "shots": 4,
   "hits": 1,
   "total_segments": 11,
   "sunk_chains": [],
@@ -61,15 +61,19 @@
     "E3": {
       "kind": "miss",
       "adj": 2
+    },
+    "G3": {
+      "kind": "miss",
+      "adj": 2
     }
   },
-  "last_coord": "E3",
+  "last_coord": "G3",
   "last_actor": "FantasticRo",
   "fleet_blob": "TmRQ1Pvb0RS+yYRnRR7C4jvDotOEpt2NgoOu7OQ8ZGFxah7YvcPJZb3JmmVKYKPEfIPszMPy4duskrb06lg9LDk9NIi91clww66LVEQ3o859zbqdoJ3uscfjzYjqMiticHEVyffb0QXZrrtGDDntwjvVovSkkZjVyMLxtKRtKzROPTOJvdXJd8Cu+gspeqP6ZMP7nYismMPI8sWUgTNeQUdSUJG9lY5Ykvi+C1J+rYV0gOTKja2Yw8jvxI3qMittcHMezr3DsBS2v/QFSg+1hUSSrMTDod7b0IPHi5pYJF5cSVCRvZWOWJL4vgtSfq2FdIDkyo2tmMPI48GL6jIrbXBzHs69w7AUt730BUoOs4VEkt0=",
   "log": [
-    "DIRECT HIT! @FANTASTICRO STRUCK ZERO-DAY @ C3 (1/2 SEGMENT)!",
     "@FANTASTICRO PROBED D3 -> RADAR DETECTS 2 ADJACENT VULN(S).",
-    "@FANTASTICRO PROBED E3 -> RADAR DETECTS 2 ADJACENT VULN(S)."
+    "@FANTASTICRO PROBED E3 -> RADAR DETECTS 2 ADJACENT VULN(S).",
+    "@FANTASTICRO PROBED G3 -> RADAR DETECTS 2 ADJACENT VULN(S)."
   ],
   "ui_log": [
     {
@@ -106,9 +110,22 @@
       "coord": "E3",
       "type": "miss",
       "text": "2 adjacent zero-days"
+    },
+    {
+      "n": 4,
+      "op": "@FantasticRo",
+      "coord": "G3",
+      "type": "miss",
+      "text": "2 adjacent zero-days"
     }
   ],
   "recent_moves": [
+    {
+      "turn": "4",
+      "coord": "G3",
+      "result": "RADAR [2]",
+      "actor": "FantasticRo"
+    },
     {
       "turn": "3",
       "coord": "E3",
@@ -132,7 +149,7 @@
     "FantasticRo": {
       "hits": 1,
       "sinks": 0,
-      "probes": 6
+      "probes": 7
     }
   }
 }
