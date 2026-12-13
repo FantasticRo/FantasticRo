@@ -19,3 +19,33 @@ In woodworking, a **jig** is the tool you build once so the hundredth cut comes 
 - **Deterministic core, agents at the edge.** Money, math and identity run in code that gives the same answer twice. Models draft, route and summarize around it.
 - **Four inputs before a big call.** The goal, what we're doing now, what we believe is true, and what we're afraid might also be true. The fourth is where the bias hides.
 - **Agents draft; a human owns.** Every merge has a name on it, and every token shows up in a ledger.
+
+<!-- CYBERDECK-GAME:START -->
+---
+
+#### Shop Jig 002 · Cyberdeck Vulnerability Run _(Community 8-Bit RPG)_
+
+<sub>**RUN #001** · Sector `1/4` (PERIMETER INGRESS) · Status: **`PLAYING`**. Anyone can play the next turn: click an active command below, then click <b>Submit new issue</b>.</sub>
+
+![Cyberdeck Vulnerability Run](./cyberdeck-board.svg?run=1&turn=1)
+
+**MOVE:** `[N]` · [**`[S]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CS%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2AS%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · [**`[E]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CE%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2AE%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · `[W]` &nbsp;|&nbsp; **TACTICAL:** [**`[SCAN]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CSCAN%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2ASCAN%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.) · `[PATCH]` · `[EXPLOIT]` · [**`[SNAP]`**](https://github.com/FantasticRo/FantasticRo/issues/new?title=cyberdeck%7CSNAP%7C1%7C1&body=Execute+Cyberdeck+command+%2A%2ASNAP%2A%2A+on+Run+%23001+%28Turn+1%29.%0A%0AJust+click+%2A%2ASubmit+new+issue%2A%2A+below.+The+GitHub+Action+will+execute+your+turn%2C+redraw+the+8-bit+SVG+board%2C+and+close+this+issue+automatically.)
+
+<details>
+<summary><sub><b>Field Manual, Sprite Legend &amp; Operator Ledger</b></sub></summary>
+
+- **Objective:** Guide the Runner (`@` cyan visor) across 4 sectors, collect all 4 hardware fragments (`BUS` -> `NPU` -> `KEY` -> `SHELL`), neutralize active vulnerabilities, and reach the Core Uplink.
+- **Current Sector Lock:** Collect **`[BUS]`** (phosphor-green cache) or neutralize every amber/crimson **Active Vuln** on the floor to open the violet **Firewall Gate**.
+- **Tactical Actions:**
+  - **`[SCAN]`**: Reveal hidden crimson honeypots within 2 tiles and cool Threat by 4%.
+  - **`[PATCH]`**: Cleanly neutralize an adjacent vulnerability using `1 PTCH` charge (lowers Threat, grants `+5 CMP`).
+  - **`[EXPLOIT]`**: Burn Compute for a zero-day takedown when out of patches (raises Threat%).
+  - **`[SNAP]`**: Emergency state rollback to your last clean checkpoint.
+
+| Turn | Sector | Action | Operator |
+| :--- | :--- | :--- | :--- |
+| `1` | `S1` | **DECK ONLINE** | System |
+
+**Top Operators:** _Be the first operator on the ledger._
+</details>
+<!-- CYBERDECK-GAME:END -->

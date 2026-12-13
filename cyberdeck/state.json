@@ -1,0 +1,177 @@
+{
+  "run": 1,
+  "turn": 1,
+  "sector": 1,
+  "status": "PLAYING",
+  "px": 1,
+  "py": 1,
+  "cmp": 80,
+  "max_cmp": 100,
+  "ptch": 3,
+  "thrt": 10,
+  "score": 0,
+  "modules": [],
+  "grid": [
+    [
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#"
+    ],
+    [
+      "#",
+      ".",
+      ".",
+      ".",
+      "#",
+      ".",
+      ".",
+      ".",
+      "#"
+    ],
+    [
+      "#",
+      ".",
+      "#",
+      ".",
+      "#",
+      ".",
+      "#",
+      ".",
+      "#"
+    ],
+    [
+      "#",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "#",
+      ".",
+      "#"
+    ],
+    [
+      "#",
+      "#",
+      "#",
+      ".",
+      "#",
+      "#",
+      "#",
+      ".",
+      "#"
+    ],
+    [
+      "#",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "#"
+    ],
+    [
+      "#",
+      ".",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "F",
+      "#"
+    ],
+    [
+      "#",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "X"
+    ],
+    [
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#",
+      "#"
+    ]
+  ],
+  "vulns": {
+    "7,1": {
+      "name": "CVE-RCE",
+      "threat": 22,
+      "status": "active"
+    },
+    "4,5": {
+      "name": "SSRF-01",
+      "threat": 18,
+      "status": "active"
+    }
+  },
+  "traps": {
+    "3,3": {
+      "revealed": false,
+      "triggered": false
+    }
+  },
+  "caches": {
+    "5,1": "module",
+    "1,5": "patch"
+  },
+  "firewall_open": false,
+  "snapshot": {
+    "px": 1,
+    "py": 1,
+    "cmp": 80,
+    "ptch": 3,
+    "thrt": 10,
+    "modules": [],
+    "vulns": {
+      "7,1": {
+        "name": "CVE-RCE",
+        "threat": 22,
+        "status": "active"
+      },
+      "4,5": {
+        "name": "SSRF-01",
+        "threat": 18,
+        "status": "active"
+      }
+    },
+    "traps": {
+      "3,3": {
+        "revealed": false,
+        "triggered": false
+      }
+    },
+    "caches": {
+      "5,1": "module",
+      "1,5": "patch"
+    },
+    "firewall_open": false
+  },
+  "last_actor": "",
+  "log": [
+    "RUN #001 ONLINE: SECTOR 1 (PERIMETER INGRESS).",
+    "OBJECTIVE: RECOVER [BUS] MODULE & PATCH ACTIVE VULNS.",
+    "OPERATOR @FANTASTICRO INITIALIZED DECK."
+  ],
+  "recent_moves": [],
+  "leaderboard": {}
+}

@@ -1,0 +1,97 @@
+name: Cyberdeck Vulnerability Run
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Command to execute (N, S, E, W, SCAN, PATCH, EXPLOIT, SNAP, NEW)"
+        required: true
+        default: "SCAN"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cyberdeck-turn-queue
+  cancel-in-progress: false
+
+jobs:
+  play-turn:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.issue.title, 'cyberdeck|') ||
+      startsWith(github.event.issue.title, 'CYBERDECK|')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute Cyberdeck turn and render 8-bit SVG
+        id: engine
+        continue-on-error: true
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          DISPATCH_CMD: ${{ github.event.inputs.command }}
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            OUT=$(python cyberdeck/cli.py --cmd "$DISPATCH_CMD" --actor "$ACTOR" --repo "$REPO" 2>&1)
+          else
+            OUT=$(python cyberdeck/cli.py --issue-title "$ISSUE_TITLE" --actor "$ACTOR" --repo "$REPO" 2>&1)
+          fi
+          CODE=$?
+          echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+          {
+            echo "result<<EOF"
+            echo "$OUT"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          exit $CODE
+
+      - name: Commit updated state, SVG board, and README
+        if: steps.engine.outputs.exit_code == '0'
+        env:
+          ACTOR: ${{ github.actor }}
+          RESULT_MSG: ${{ steps.engine.outputs.result }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cyberdeck/state.json cyberdeck-board.svg README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "game(cyberdeck): @${ACTOR} -> ${RESULT_MSG}"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Reply and close game issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          EXIT_CODE: ${{ steps.engine.outputs.exit_code }}
+          RESULT_MSG: ${{ steps.engine.outputs.result }}
+        run: |
+          if [ "$EXIT_CODE" = "0" ]; then
+            BODY="⚡ **Turn executed for @${ACTOR}!** (${RESULT_MSG})"$'\n\n'"Return to the [Profile README](https://github.com/${REPO}#shop-jig-002--cyberdeck-vulnerability-run-community-8-bit-rpg) to view the updated 8-bit Cyberdeck board."
+            gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$BODY"
+            gh issue close "$ISSUE_NUM" --repo "$REPO" --reason completed
+          else
+            BODY="⚠️ **Move rejected for @${ACTOR}:** \`${RESULT_MSG}\`"$'\n\n'"Check the [Profile README](https://github.com/${REPO}) for currently active commands and try again."
+            gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$BODY"
+            gh issue close "$ISSUE_NUM" --repo "$REPO" --reason "not planned"
+          fi
