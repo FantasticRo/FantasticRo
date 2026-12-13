@@ -4,6 +4,9 @@
 
 I build systems that solve problems: find the real problem, build the thing that fixes it, and make it give the same answer twice. Most of that work lives where AI and local AI, agentic workflows, DeFi, CRM (Power Platform and Salesforce) and security meet.
 
+#### Updated weekly - [Defi]
+https://fantasticro.github.io/ChromeCollateral/Week%20in%20review/
+
 #### On the bench
 
 - **Studbook:** pedigree and studbook records for breeders. Lineage that stays correct across generations.
