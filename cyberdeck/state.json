@@ -1,11 +1,11 @@
 {
   "run": 1,
-  "turn": 2,
+  "turn": 3,
   "sector": 1,
   "status": "PLAYING",
   "px": 1,
-  "py": 2,
-  "cmp": 78,
+  "py": 1,
+  "cmp": 76,
   "max_cmp": 100,
   "ptch": 3,
   "thrt": 10,
@@ -168,11 +168,17 @@
   },
   "last_actor": "FantasticRo",
   "log": [
-    "OBJECTIVE: RECOVER [BUS] MODULE & PATCH ACTIVE VULNS.",
     "OPERATOR @FANTASTICRO INITIALIZED DECK.",
-    "@FANTASTICRO STEPPED S TO (1,2)."
+    "@FANTASTICRO STEPPED S TO (1,2).",
+    "@FANTASTICRO STEPPED N TO (1,1)."
   ],
   "recent_moves": [
+    {
+      "turn": "3",
+      "actor": "FantasticRo",
+      "action": "MOVE N",
+      "sector": "S1"
+    },
     {
       "turn": "2",
       "actor": "FantasticRo",
@@ -181,6 +187,6 @@
     }
   ],
   "leaderboard": {
-    "FantasticRo": 1
+    "FantasticRo": 2
   }
 }
