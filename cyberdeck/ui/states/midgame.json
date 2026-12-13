@@ -1,0 +1,18 @@
+{
+  "board": 1,
+  "grid": ["???????", "PP?????", "23?????", ".1?????", ".1?????", ".1X????", ".1?????"],
+  "lastProbe": "F3",
+  "probes": 3,
+  "chains": [
+    { "id": "KERN-RCE", "size": 4, "hits": 1, "module": "SHELL" },
+    { "id": "AUTH-BYP", "size": 3, "hits": 0, "module": "KEY" },
+    { "id": "SQLI-WORM", "size": 2, "hits": 0, "module": "NPU" },
+    { "id": "SSRF-PIV", "size": 2, "hits": 2, "module": "BUS" }
+  ],
+  "log": [
+    { "n": 0, "op": "system", "coord": "D1", "type": "boot", "text": "10 safe cells cleared" },
+    { "n": 1, "op": "@FantasticRo", "coord": "B1", "type": "hit", "text": "SSRF-PIV 1/2" },
+    { "n": 2, "op": "@FantasticRo", "coord": "B2", "type": "patch", "text": "SSRF-PIV, BUS installed" },
+    { "n": 3, "op": "@visitor42", "coord": "F3", "type": "hit", "text": "KERN-RCE 1/4" }
+  ]
+}

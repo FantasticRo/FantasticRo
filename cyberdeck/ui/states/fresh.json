@@ -1,0 +1,16 @@
+{
+  "board": 1,
+  "grid": ["???????", "???????", "23?????", ".1?????", ".1?????", ".1?????", ".1?????"],
+  "lastProbe": null,
+  "probes": 0,
+  "chains": [
+    { "id": "KERN-RCE", "size": 4, "hits": 0, "module": "SHELL" },
+    { "id": "AUTH-BYP", "size": 3, "hits": 0, "module": "KEY" },
+    { "id": "SQLI-WORM", "size": 2, "hits": 0, "module": "NPU" },
+    { "id": "SSRF-PIV", "size": 2, "hits": 0, "module": "BUS" }
+  ],
+  "log": [
+    { "n": 0, "op": "system", "coord": null, "type": "online", "text": "board #001 armed" },
+    { "n": 0, "op": "system", "coord": "D1", "type": "boot", "text": "10 safe cells cleared" }
+  ]
+}
