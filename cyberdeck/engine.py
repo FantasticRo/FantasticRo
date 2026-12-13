@@ -30,6 +30,8 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
+from cyberdeck.ui_state import build_ui_payload, format_log_entry
+
 ROWS = "ABCDEFG"
 COLS = "1234567"
 GRID_SIZE = 7
@@ -205,11 +207,17 @@ def new_game_state(
         for c in range(GRID_SIZE)
         if (r, c) not in vulns and _adj_vuln_count(r, c, vulns) == 0
     ]
+    ui_log = [format_log_entry(0, "system", None, "online", f"board #{run_number:03d} armed")]
     opening_note = "4 EXPLOIT CHAINS (11 SEGMENTS) DETECTED IN SECTOR."
     if zero_starts:
         rng = random.Random(seed_val ^ 0x5A5A)
         sr, sc = rng.choice(zero_starts)
         opened = _flood_reveal_zeros(sr, sc, vulns, revealed)
+        ui_log.append(
+            format_log_entry(
+                0, "system", rc_to_coord(sr, sc), "boot", f"{opened} safe cells cleared"
+            )
+        )
         opening_note = f"BOOT SCAN @ {rc_to_coord(sr, sc)} CLEARED {opened} SAFE NODES."
 
     return {
@@ -232,6 +240,7 @@ def new_game_state(
             opening_note,
             "CLICK ANY COORDINATE BELOW TO FIRE A PROBE!",
         ],
+        "ui_log": ui_log[-6:],
         "recent_moves": recent_moves or [],
         "leaderboard": leaderboard or {},
     }
@@ -255,6 +264,10 @@ def _normalize_leaderboard(raw_lb: dict[str, Any]) -> dict[str, dict[str, int]]:
 def _append_log(state: dict[str, Any], msg: str) -> None:
     state["log"].append(msg.upper())
     state["log"] = state["log"][-3:]
+
+
+def _append_ui_log(state: dict[str, Any], entry: dict[str, Any]) -> None:
+    state["ui_log"] = (list(state.get("ui_log") or []) + [entry])[-6:]
 
 
 def get_chains_status(state: dict[str, Any]) -> list[dict[str, Any]]:
@@ -365,6 +378,7 @@ def _resolve_strike(
     state["shots"] = int(state.get("shots", 0)) + 1
     state["last_coord"] = coord
     state["last_actor"] = clean_actor
+    shots = state["shots"]
 
     is_hit = False
     is_sink = False
@@ -390,12 +404,28 @@ def _resolve_strike(
                 state,
                 f"@{clean_actor} PATCHED {ch['id']} ({ch['length']}X) @ {coord}! [{ch['module']}] EQUIPPED!",
             )
+            _append_ui_log(
+                state,
+                format_log_entry(
+                    shots, clean_actor, coord, "patch", f"{ch['id']}, {ch['module']} installed"
+                ),
+            )
             action_summary = f"{coord} -> SANK {ch['id']}!"
         else:
             hits_now = sum(1 for cell in ch["cells"] if cell in revealed)
             _append_log(
                 state,
                 f"{prefix}! @{clean_actor} STRUCK ZERO-DAY @ {coord} ({hits_now}/{ch['length']} SEGMENT)!",
+            )
+            _append_ui_log(
+                state,
+                format_log_entry(
+                    shots,
+                    clean_actor,
+                    coord,
+                    "hit",
+                    f"{ch['id']} {hits_now}/{ch['length']}" + (" (sonar)" if via_sonar else ""),
+                ),
             )
             action_summary = f"{coord} -> HIT!"
     else:
@@ -406,12 +436,28 @@ def _resolve_strike(
                 state,
                 f"@{clean_actor} PROBED {coord} (0 ADJ) -> CASCADE CLEARED {opened} NODES!",
             )
+            _append_ui_log(
+                state,
+                format_log_entry(
+                    shots, clean_actor, coord, "miss", f"0 adjacent, {opened} cells cleared"
+                ),
+            )
             action_summary = f"{coord} -> CLEAR ({opened} OPENED)"
         else:
             revealed[coord] = {"kind": "miss", "adj": adj}
             _append_log(
                 state,
                 f"@{clean_actor} PROBED {coord} -> RADAR DETECTS {adj} ADJACENT VULN(S).",
+            )
+            _append_ui_log(
+                state,
+                format_log_entry(
+                    shots,
+                    clean_actor,
+                    coord,
+                    "miss",
+                    f"{adj} adjacent zero-day" + ("s" if adj != 1 else ""),
+                ),
             )
             action_summary = f"{coord} -> RADAR [{adj}]"
 
@@ -424,6 +470,12 @@ def _resolve_strike(
                 k = rc_to_coord(rr, cc)
                 if k not in revealed:
                     revealed[k] = {"kind": "miss", "adj": _adj_vuln_count(rr, cc, vulns)}
+        _append_ui_log(
+            state,
+            format_log_entry(
+                shots, clean_actor, coord, "secured", f"sector cleared in {shots} probes"
+            ),
+        )
         _append_log(
             state,
             f"SECTOR SECURED IN {state['shots']} PROBES! FINAL PATCH BY @{clean_actor}!",
@@ -469,3 +521,13 @@ def load_state(path: Path) -> dict[str, Any]:
 def save_state(path: Path, state: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+
+def to_ui_state(state: dict[str, Any]) -> dict[str, Any]:
+    """Return the public UI payload (never exposes fleet_blob)."""
+    if not state.get("ui_log"):
+        state = dict(state)
+        state["ui_log"] = [
+            format_log_entry(0, "system", None, "online", f"board #{int(state['run']):03d} armed")
+        ]
+    return build_ui_payload(state, get_chains_status(state))
