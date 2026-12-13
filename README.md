@@ -23,11 +23,11 @@ In woodworking, a **jig** is the tool you build once so the hundredth cut comes 
 <!-- CYBERDECK-GAME:START -->
 ---
 
-#### Shop Jig 002 · Zero-Day Strike _(8-Bit Battleship × Minesweeper)_
+#### Shop Jig 002 · Zero-Day Strike
 
-<sub>**BOARD #001** · Chains Patched: **`0/4`** · Zero-Days Hit: **`0/11`** · Probes Fired: **`0`**. **1-Click Co-Op:** Click any coordinate below (`A1`-`G7`) and hit <b>Submit new issue</b> to fire a probe.</sub>
+<sub>Click any coordinate below (<code>A1</code> to <code>G7</code>) and hit <b>Submit new issue</b> to fire a probe.</sub>
 
-![Zero-Day Strike Radar](./cyberdeck/boards/board-r1-t1.svg)
+<img src="./cyberdeck/boards/board-r1-t1.svg" width="860" alt="Zero-Day Strike board #001: 0 of 11 zero-days found, 0 of 4 chains patched, 39 cells unscanned. No probes yet.">
 
 | 🎯 | **1** | **2** | **3** | **4** | **5** | **6** | **7** |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -46,7 +46,7 @@ In woodworking, a **jig** is the tool you build once so the hundredth cut comes 
 
 - **Battleship Chains:** 4 hidden multi-tile exploit chains (`KERN-RCE` 4x, `AUTH-BYP` 3x, `SQLI-WORM` 2x, `SSRF-PIV` 2x = 11 total segments) are lurking in the 7x7 sector.
 - **Minesweeper Radar:** Missing a chain isn't wasted! Every miss reveals the exact count (`1`-`8`) of vulnerability segments in the 8 surrounding tiles, and `0`-count zones **auto-cascade** open in a single click.
-- **Sink to Patch:** Hit every segment of an exploit chain (`💥`) to sink &amp; patch it (`✅`) and install its hardware module (`[BUS]`, `[NPU]`, `[KEY]`, `[SHELL]`) into the Cyberdeck.
+- **Sink to Patch:** Hit every segment of an exploit chain (`🐞`) to sink &amp; patch it (`🛡️`) and install its hardware module (`[BUS]`, `[NPU]`, `[KEY]`, `[SHELL]`) into the Cyberdeck.
 
 | Probe | Target | Outcome | Researcher |
 | :--- | :--- | :--- | :--- |

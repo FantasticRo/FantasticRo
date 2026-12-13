@@ -59,6 +59,22 @@
     "BOOT SCAN @ D1 CLEARED 10 SAFE NODES.",
     "CLICK ANY COORDINATE BELOW TO FIRE A PROBE!"
   ],
+  "ui_log": [
+    {
+      "n": 0,
+      "op": "system",
+      "coord": null,
+      "type": "online",
+      "text": "board #001 armed"
+    },
+    {
+      "n": 0,
+      "op": "system",
+      "coord": "D1",
+      "type": "boot",
+      "text": "10 safe cells cleared"
+    }
+  ],
   "recent_moves": [],
   "leaderboard": {
     "FantasticRo": {

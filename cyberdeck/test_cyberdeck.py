@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
-from cyberdeck.cli import build_readme_game_section, parse_issue_command
+from cyberdeck.cli import build_readme_game_section, parse_issue_command, render_cell_button
 from cyberdeck.engine import (
     CHAIN_SPECS,
     GRID_SIZE,
@@ -14,15 +14,14 @@ from cyberdeck.engine import (
     new_game_state,
     rc_to_coord,
 )
-from cyberdeck.render_svg import render_board_svg
-from cyberdeck.sprites import SPRITES
+from cyberdeck.ui_bridge import render_board_and_alt
 
 
-def test_sprites_are_16x16():
-    for name, rows in SPRITES.items():
-        assert len(rows) == 16, f"{name} has {len(rows)} rows"
-        for r in rows:
-            assert len(r) == 16, f"{name} row '{r}' len != 16"
+def test_cell_button_symbols():
+    assert render_cell_button("o/r", "A1", {"kind": "sunk"}, 1, 1, True) == "🛡️"
+    assert render_cell_button("o/r", "A1", {"kind": "hit"}, 1, 1, True) == "🐞"
+    assert render_cell_button("o/r", "A1", {"kind": "miss", "adj": 0}, 1, 1, True) == "·"
+    assert render_cell_button("o/r", "A1", {"kind": "miss", "adj": 3}, 1, 1, True) == "`3`"
 
 
 def test_fleet_generation_across_20_runs():
@@ -48,6 +47,7 @@ def test_minesweeper_numbers_sonar_and_full_board_clear():
     assert ok_s, msg_s
     assert state["hits"] == 1
     assert state["sonar_left"] == 0
+    assert "🐞" in build_readme_game_section(state)
 
     # Second SONAR must be rejected
     ok_s2, _ = apply_command(state, "SONAR", actor="op1")
@@ -72,10 +72,12 @@ def test_minesweeper_numbers_sonar_and_full_board_clear():
             if cell not in state["revealed"]:
                 ok_h, msg_h = apply_command(state, cell, actor="FantasticRo")
                 assert ok_h, msg_h
-                svg = render_board_svg(state)
+                svg, alt = render_board_and_alt(state)
                 root = ET.fromstring(svg)
                 assert root.tag.endswith("svg")
+                assert root.get("width") == "860"
                 assert "<script" not in svg.lower()
+                assert alt.startswith("Zero-Day Strike board #001:")
         assert ch["id"] in state["sunk_chains"]
         assert ch["module"] in state["modules"]
 
@@ -87,7 +89,10 @@ def test_minesweeper_numbers_sonar_and_full_board_clear():
     assert all(p["sunk"] for p in pub)
 
     readme_md = build_readme_game_section(state)
-    assert "—" not in readme_md
+    assert "\u2014" not in readme_md
+    assert '<img src="./cyberdeck/boards/' in readme_md
+    assert 'width="860"' in readme_md
+    assert "🛡️" in readme_md
     assert "DEPLOY NEXT SECTOR BOARD" in readme_md
 
     # Deploy next board (#002)
@@ -109,7 +114,7 @@ def test_issue_title_parser():
 
 
 if __name__ == "__main__":
-    test_sprites_are_16x16()
+    test_cell_button_symbols()
     test_fleet_generation_across_20_runs()
     test_minesweeper_numbers_sonar_and_full_board_clear()
     test_issue_title_parser()

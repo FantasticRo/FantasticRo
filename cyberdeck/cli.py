@@ -9,6 +9,7 @@ CLI & GitHub Action driver for Shop Jig 002: Zero-Day Strike
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import sys
 import urllib.parse
@@ -29,7 +30,7 @@ from cyberdeck.engine import (
     rc_to_coord,
     save_state,
 )
-from cyberdeck.render_svg import render_board_svg
+from cyberdeck.ui_bridge import render_board_and_alt
 
 START_MARKER = "<!-- CYBERDECK-GAME:START -->"
 END_MARKER = "<!-- CYBERDECK-GAME:END -->"
@@ -71,16 +72,20 @@ def render_cell_button(
 
     kind = cell_info.get("kind")
     if kind == "sunk":
-        return "✅"
+        return "🛡️"
     if kind == "hit":
-        return "💥"
+        return "🐞"
     adj = int(cell_info.get("adj", 0))
     if adj == 0:
         return "·"
     return f"`{adj}`"
 
 
-def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -> str:
+def build_readme_game_section(
+    state: dict[str, Any], repo: str = DEFAULT_REPO, alt_text: str = ""
+) -> str:
+    if not alt_text:
+        _svg, alt_text = render_board_and_alt(state)
     run_num = int(state["run"])
     turn_num = int(state["turn"])
     shots = int(state.get("shots", 0))
@@ -90,7 +95,10 @@ def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -
     hunting = state.get("status") == "HUNTING"
     revealed = state.get("revealed", {})
 
-    board_img = f"![Zero-Day Strike Radar](./cyberdeck/boards/{board_filename(state)})"
+    board_img = (
+        f'<img src="./cyberdeck/boards/{board_filename(state)}" width="860" '
+        f'alt="{html.escape(alt_text, quote=True)}">'
+    )
 
     # Build clickable 7x7 coordinate matrix right below the SVG!
     col_header = "| 🎯 | " + " | ".join(f"**{c}**" for c in COLS) + " |"
@@ -157,18 +165,13 @@ def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -
     else:
         lb_inline = "_Fire the first probe to claim top spot on the ledger._"
 
-    status_line = (
-        f"**BOARD #{run_num:03d}** · Chains Patched: **`{sunk_cnt}/4`** · "
-        f"Zero-Days Hit: **`{hits}/{total_seg}`** · Probes Fired: **`{shots}`**"
-    )
-
     lines = [
         START_MARKER,
         "---",
         "",
-        "#### Shop Jig 002 · Zero-Day Strike _(8-Bit Battleship × Minesweeper)_",
+        "#### Shop Jig 002 · Zero-Day Strike",
         "",
-        f"<sub>{status_line}. **1-Click Co-Op:** Click any coordinate below (`A1`-`G7`) and hit <b>Submit new issue</b> to fire a probe.</sub>",
+        "<sub>Click any coordinate below (<code>A1</code> to <code>G7</code>) and hit <b>Submit new issue</b> to fire a probe.</sub>",
         "",
         board_img,
         "",
@@ -181,7 +184,7 @@ def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -
         "",
         "- **Battleship Chains:** 4 hidden multi-tile exploit chains (`KERN-RCE` 4x, `AUTH-BYP` 3x, `SQLI-WORM` 2x, `SSRF-PIV` 2x = 11 total segments) are lurking in the 7x7 sector.",
         "- **Minesweeper Radar:** Missing a chain isn't wasted! Every miss reveals the exact count (`1`-`8`) of vulnerability segments in the 8 surrounding tiles, and `0`-count zones **auto-cascade** open in a single click.",
-        "- **Sink to Patch:** Hit every segment of an exploit chain (`💥`) to sink &amp; patch it (`✅`) and install its hardware module (`[BUS]`, `[NPU]`, `[KEY]`, `[SHELL]`) into the Cyberdeck.",
+        "- **Sink to Patch:** Hit every segment of an exploit chain (`🐞`) to sink &amp; patch it (`🛡️`) and install its hardware module (`[BUS]`, `[NPU]`, `[KEY]`, `[SHELL]`) into the Cyberdeck.",
         "",
         "| Probe | Target | Outcome | Researcher |",
         "| :--- | :--- | :--- | :--- |",
@@ -204,10 +207,11 @@ def sync_files(state: dict[str, Any], repo: str = DEFAULT_REPO) -> None:
     legacy_root_svg = REPO_ROOT / "cyberdeck-board.svg"
     if legacy_root_svg.exists():
         legacy_root_svg.unlink()
-    target_svg.write_text(render_board_svg(state), encoding="utf-8")
+    svg_text, alt_text = render_board_and_alt(state)
+    target_svg.write_text(svg_text, encoding="utf-8")
 
     readme_text = README_PATH.read_text(encoding="utf-8")
-    game_block = build_readme_game_section(state, repo=repo)
+    game_block = build_readme_game_section(state, repo=repo, alt_text=alt_text)
 
     if START_MARKER in readme_text and END_MARKER in readme_text:
         pattern = re.compile(
