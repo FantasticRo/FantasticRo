@@ -1,11 +1,11 @@
 {
   "run": 1,
-  "turn": 3,
+  "turn": 4,
   "sector": 1,
   "status": "PLAYING",
-  "px": 1,
+  "px": 2,
   "py": 1,
-  "cmp": 76,
+  "cmp": 74,
   "max_cmp": 100,
   "ptch": 3,
   "thrt": 10,
@@ -168,11 +168,17 @@
   },
   "last_actor": "FantasticRo",
   "log": [
-    "OPERATOR @FANTASTICRO INITIALIZED DECK.",
     "@FANTASTICRO STEPPED S TO (1,2).",
-    "@FANTASTICRO STEPPED N TO (1,1)."
+    "@FANTASTICRO STEPPED N TO (1,1).",
+    "@FANTASTICRO STEPPED E TO (2,1)."
   ],
   "recent_moves": [
+    {
+      "turn": "4",
+      "actor": "FantasticRo",
+      "action": "MOVE E",
+      "sector": "S1"
+    },
     {
       "turn": "3",
       "actor": "FantasticRo",
@@ -187,6 +193,6 @@
     }
   ],
   "leaderboard": {
-    "FantasticRo": 2
+    "FantasticRo": 3
   }
 }
