@@ -39,7 +39,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Execute Zero-Day Strike probe and render 8-bit SVG
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Execute Zero-Day Strike probe and render HUD SVG
         id: engine
         continue-on-error: true
         env:
