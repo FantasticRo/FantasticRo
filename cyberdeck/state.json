@@ -1,13 +1,17 @@
 {
   "game": "zero-day-strike",
   "run": 1,
-  "turn": 6,
+  "turn": 7,
   "status": "HUNTING",
-  "shots": 5,
-  "hits": 1,
+  "shots": 6,
+  "hits": 2,
   "total_segments": 11,
-  "sunk_chains": [],
-  "modules": [],
+  "sunk_chains": [
+    "SQLI-WORM"
+  ],
+  "modules": [
+    "NPU"
+  ],
   "sonar_left": 1,
   "revealed": {
     "D1": {
@@ -51,7 +55,7 @@
       "adj": 1
     },
     "C3": {
-      "kind": "hit",
+      "kind": "sunk",
       "chain": "SQLI-WORM"
     },
     "D3": {
@@ -69,24 +73,21 @@
     "B3": {
       "kind": "miss",
       "adj": 4
+    },
+    "C4": {
+      "kind": "sunk",
+      "chain": "SQLI-WORM"
     }
   },
-  "last_coord": "B3",
+  "last_coord": "C4",
   "last_actor": "FantasticRo",
   "fleet_blob": "TmRQ1Pvb0RS+yYRnRR7C4jvDotOEpt2NgoOu7OQ8ZGFxah7YvcPJZb3JmmVKYKPEfIPszMPy4duskrb06lg9LDk9NIi91clww66LVEQ3o859zbqdoJ3uscfjzYjqMiticHEVyffb0QXZrrtGDDntwjvVovSkkZjVyMLxtKRtKzROPTOJvdXJd8Cu+gspeqP6ZMP7nYismMPI8sWUgTNeQUdSUJG9lY5Ykvi+C1J+rYV0gOTKja2Yw8jvxI3qMittcHMezr3DsBS2v/QFSg+1hUSSrMTDod7b0IPHi5pYJF5cSVCRvZWOWJL4vgtSfq2FdIDkyo2tmMPI48GL6jIrbXBzHs69w7AUt730BUoOs4VEkt0=",
   "log": [
-    "@FANTASTICRO PROBED E3 -> RADAR DETECTS 2 ADJACENT VULN(S).",
     "@FANTASTICRO PROBED G3 -> RADAR DETECTS 2 ADJACENT VULN(S).",
-    "@FANTASTICRO PROBED B3 -> RADAR DETECTS 4 ADJACENT VULN(S)."
+    "@FANTASTICRO PROBED B3 -> RADAR DETECTS 4 ADJACENT VULN(S).",
+    "@FANTASTICRO PATCHED SQLI-WORM (2X) @ C4! [NPU] EQUIPPED!"
   ],
   "ui_log": [
-    {
-      "n": 0,
-      "op": "system",
-      "coord": "D1",
-      "type": "boot",
-      "text": "10 safe cells cleared"
-    },
     {
       "n": 1,
       "op": "@FantasticRo",
@@ -121,9 +122,22 @@
       "coord": "B3",
       "type": "miss",
       "text": "4 adjacent zero-days"
+    },
+    {
+      "n": 6,
+      "op": "@FantasticRo",
+      "coord": "C4",
+      "type": "patch",
+      "text": "SQLI-WORM, NPU installed"
     }
   ],
   "recent_moves": [
+    {
+      "turn": "6",
+      "coord": "C4",
+      "result": "SANK SQLI-WORM!",
+      "actor": "FantasticRo"
+    },
     {
       "turn": "5",
       "coord": "B3",
@@ -157,9 +171,9 @@
   ],
   "leaderboard": {
     "FantasticRo": {
-      "hits": 1,
-      "sinks": 0,
-      "probes": 8
+      "hits": 2,
+      "sinks": 1,
+      "probes": 9
     }
   }
 }
