@@ -1,10 +1,10 @@
 """
-CLI & GitHub Action driver for Cyberdeck Vulnerability Run.
-- Parses issue titles like `cyberdeck|N|1|1` or `cyberdeck|SCAN` or `cyberdeck|NEW`
+CLI & GitHub Action driver for Shop Jig 002: Zero-Day Strike
+(7x7 Minesweeper + Battleship Vulnerability Hunting).
+- Parses issue titles like `strike|D4|1|5` or `cyberdeck|D4|1|5` or `strike|SONAR|1|5`
 - Updates `cyberdeck/state.json`
-- Renders `cyberdeck-board.svg`
-- Rewrites ONLY the marked `<!-- CYBERDECK-GAME:START --> ... <!-- CYBERDECK-GAME:END -->`
-  block at the bottom of `README.md`, preserving everything above it untouched.
+- Renders unique per-turn `cyberdeck/boards/board-r<R>-t<T>.svg` (zero Fastly stale cache!)
+- Rewrites ONLY `<!-- CYBERDECK-GAME:START --> ... <!-- CYBERDECK-GAME:END -->` at the bottom of `README.md`.
 """
 from __future__ import annotations
 
@@ -15,18 +15,18 @@ import urllib.parse
 from pathlib import Path
 from typing import Any
 
-# Ensure repo root is importable
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from cyberdeck.engine import (
-    MODULES_ORDER,
-    SECTOR_NAMES,
+    COLS,
+    GRID_SIZE,
+    ROWS,
     apply_command,
-    get_valid_commands,
     load_state,
     new_game_state,
+    rc_to_coord,
     save_state,
 )
 from cyberdeck.render_svg import render_board_svg
@@ -44,104 +44,150 @@ def board_filename(state: dict[str, Any]) -> str:
     return f"board-r{int(state['run'])}-t{int(state['turn'])}.svg"
 
 
-def issue_link(repo: str, cmd: str, run_num: int, turn_num: int, label: str, enabled: bool = True) -> str:
-    if not enabled:
-        return f"`[{label}]`"
+def strike_link(repo: str, cmd: str, run_num: int, turn_num: int, label: str) -> str:
     title = f"cyberdeck|{cmd}|{run_num}|{turn_num}"
     body = (
-        f"Execute Cyberdeck command **{cmd}** on Run #{run_num:03d} (Turn {turn_num}).\n\n"
-        "Just click **Submit new issue** below. The GitHub Action will execute your turn, "
-        "redraw the 8-bit SVG board, and close this issue automatically."
+        f"Fire Zero-Day probe at **{cmd}** on Board #{run_num:03d}.\n\n"
+        "Click **Submit new issue** below. The GitHub Action will resolve your strike, "
+        "cascade any 0-zones, redraw the 8-bit radar board, and close this issue in ~5 seconds."
     )
     q = urllib.parse.urlencode({"title": title, "body": body})
     url = f"https://github.com/{repo}/issues/new?{q}"
-    return f"[**`[{label}]`**]({url})"
+    return f"[**`{label}`**]({url})"
+
+
+def render_cell_button(
+    repo: str,
+    coord: str,
+    cell_info: dict[str, Any] | None,
+    run_num: int,
+    turn_num: int,
+    hunting: bool,
+) -> str:
+    if cell_info is None:
+        if hunting:
+            return strike_link(repo, coord, run_num, turn_num, coord)
+        return f"`{coord}`"
+
+    kind = cell_info.get("kind")
+    if kind == "sunk":
+        return "✅"
+    if kind == "hit":
+        return "💥"
+    adj = int(cell_info.get("adj", 0))
+    if adj == 0:
+        return "·"
+    return f"`{adj}`"
 
 
 def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -> str:
     run_num = int(state["run"])
     turn_num = int(state["turn"])
-    sec_num = int(state["sector"])
-    valid = get_valid_commands(state)
+    shots = int(state.get("shots", 0))
+    hits = int(state.get("hits", 0))
+    total_seg = int(state.get("total_segments", 11))
+    sunk_cnt = len(state.get("sunk_chains", []))
+    hunting = state.get("status") == "HUNTING"
+    revealed = state.get("revealed", {})
 
-    # Zero-stale-cache fix: unique per-turn SVG filename so GitHub's 302 redirect
-    # to raw.githubusercontent.com (which strips query params and caches 300s) is always a cache MISS.
-    board_img = f"![Cyberdeck Vulnerability Run](./cyberdeck/boards/{board_filename(state)})"
+    board_img = f"![Zero-Day Strike Radar](./cyberdeck/boards/{board_filename(state)})"
 
-    # Movement links (exact [N] [S] [E] [W] mapping)
-    n_lnk = issue_link(repo, "N", run_num, turn_num, "N", valid["N"])
-    s_lnk = issue_link(repo, "S", run_num, turn_num, "S", valid["S"])
-    e_lnk = issue_link(repo, "E", run_num, turn_num, "E", valid["E"])
-    w_lnk = issue_link(repo, "W", run_num, turn_num, "W", valid["W"])
+    # Build clickable 7x7 coordinate matrix right below the SVG!
+    col_header = "| 🎯 | " + " | ".join(f"**{c}**" for c in COLS) + " |"
+    col_align = "| :---: | " + " | ".join(":---:" for _ in COLS) + " |"
+    matrix_rows: list[str] = [col_header, col_align]
+    for r_idx, r_ch in enumerate(ROWS):
+        row_cells = [
+            render_cell_button(
+                repo,
+                rc_to_coord(r_idx, c_idx),
+                revealed.get(rc_to_coord(r_idx, c_idx)),
+                run_num,
+                turn_num,
+                hunting,
+            )
+            for c_idx in range(GRID_SIZE)
+        ]
+        matrix_rows.append(f"| **{r_ch}** | " + " | ".join(row_cells) + " |")
 
-    # Tactical Action links
-    scan_lnk = issue_link(repo, "SCAN", run_num, turn_num, "SCAN", valid["SCAN"])
-    patch_lnk = issue_link(repo, "PATCH", run_num, turn_num, "PATCH", valid["PATCH"])
-    exploit_lnk = issue_link(repo, "EXPLOIT", run_num, turn_num, "EXPLOIT", valid["EXPLOIT"])
-    snap_lnk = issue_link(repo, "SNAP", run_num, turn_num, "SNAP", valid["SNAP"])
-    new_lnk = issue_link(repo, "NEW", run_num, turn_num, "NEW RUN", valid["NEW"])
+    # Tactical Bar (SONAR Ping or NEW BOARD)
+    sonar_left = int(state.get("sonar_left", 0))
+    if hunting:
+        if sonar_left > 0:
+            tactical_bar = (
+                f"**TACTICAL:** {strike_link(repo, 'SONAR', run_num, turn_num, '[📡 SONAR PING (1 LEFT)]')} "
+                "<sub>(Auto-locks onto 1 guaranteed unhit vulnerability segment)</sub>"
+            )
+        else:
+            tactical_bar = "<sub>**TACTICAL:** `[📡 SONAR EXPENDED]` · Use the Minesweeper proximity numbers (`1`-`8`) to triangulate remaining chains!</sub>"
+    else:
+        tactical_bar = (
+            f"🏆 **SECTOR CLEARED IN `{shots}` PROBES!** &nbsp; "
+            f"{strike_link(repo, 'NEW', run_num, turn_num, '[🚀 DEPLOY NEXT SECTOR BOARD]')}"
+        )
 
-    status_badge = (
-        f"**RUN #{run_num:03d}** · Sector `{sec_num}/4` ({SECTOR_NAMES.get(sec_num, '')}) · "
-        f"Status: **`{state['status']}`**"
-    )
-
-    controls_line = (
-        f"**MOVE:** {n_lnk} · {s_lnk} · {e_lnk} · {w_lnk} &nbsp;|&nbsp; "
-        f"**TACTICAL:** {scan_lnk} · {patch_lnk} · {exploit_lnk} · {snap_lnk}"
-    )
-    if state["status"] != "PLAYING":
-        controls_line += f" &nbsp;|&nbsp; **DEPLOY:** {new_lnk}"
-
-    # Recent moves table & Top Operators leaderboard
+    # Recent strikes & Leaderboard
     recent = list(state.get("recent_moves", []))[:5]
     if recent:
         recent_rows = "\n".join(
-            f"| `{m['turn']}` | `{m['sector']}` | **{m['action']}** | [@{m['actor']}](https://github.com/{m['actor']}) |"
+            f"| `#{m['turn']}` | **`{m['coord']}`** | {m['result']} | [@{m['actor']}](https://github.com/{m['actor']}) |"
             for m in recent
         )
     else:
-        recent_rows = "| `1` | `S1` | **DECK ONLINE** | System |"
+        recent_rows = "| `#0` | **`BOOT`** | INITIAL PERIMETER SWEEP | System |"
 
     lb = state.get("leaderboard", {})
-    sorted_lb = sorted(lb.items(), key=lambda kv: (-int(kv[1]), kv[0]))[:8]
-    if sorted_lb:
-        lb_inline = " · ".join(
-            f"[@{user}](https://github.com/{user}) (`{cnt}`)" for user, cnt in sorted_lb
-        )
-    else:
-        lb_inline = "_Be the first operator on the ledger._"
+    # Sort by sinks desc, hits desc, probes desc
+    def _lb_key(kv: tuple[str, Any]) -> tuple[int, int, int, str]:
+        u, v = kv
+        if isinstance(v, dict):
+            return (-int(v.get("sinks", 0)), -int(v.get("hits", 0)), -int(v.get("probes", 0)), u)
+        return (0, 0, -int(v), u)
 
-    req_mod = MODULES_ORDER[sec_num - 1]
+    sorted_lb = sorted(lb.items(), key=_lb_key)[:8]
+    if sorted_lb:
+        lb_parts = []
+        for user, stats in sorted_lb:
+            if isinstance(stats, dict):
+                h, s, p = stats.get("hits", 0), stats.get("sinks", 0), stats.get("probes", 0)
+                lb_parts.append(f"[@{user}](https://github.com/{user}) (`{h}` hits · `{s}` patched · `{p}` probes)")
+            else:
+                lb_parts.append(f"[@{user}](https://github.com/{user}) (`{stats}` probes)")
+        lb_inline = " · ".join(lb_parts)
+    else:
+        lb_inline = "_Fire the first probe to claim top spot on the ledger._"
+
+    status_line = (
+        f"**BOARD #{run_num:03d}** · Chains Patched: **`{sunk_cnt}/4`** · "
+        f"Zero-Days Hit: **`{hits}/{total_seg}`** · Probes Fired: **`{shots}`**"
+    )
 
     lines = [
         START_MARKER,
         "---",
         "",
-        "#### Shop Jig 002 · Cyberdeck Vulnerability Run _(Community 8-Bit RPG)_",
+        "#### Shop Jig 002 · Zero-Day Strike _(8-Bit Battleship × Minesweeper)_",
         "",
-        f"<sub>{status_badge}. Anyone can play the next turn: click an active command below, then click <b>Submit new issue</b>.</sub>",
+        f"<sub>{status_line}. **1-Click Co-Op:** Click any coordinate below (`A1`-`G7`) and hit <b>Submit new issue</b> to fire a probe.</sub>",
         "",
         board_img,
         "",
-        controls_line,
+        *matrix_rows,
+        "",
+        tactical_bar,
         "",
         "<details>",
-        "<summary><sub><b>Field Manual, Sprite Legend &amp; Operator Ledger</b></sub></summary>",
+        "<summary><sub><b>How It Works &amp; Security Researcher Leaderboard</b></sub></summary>",
         "",
-        f"- **Objective:** Guide the Runner (`@` cyan visor) across 4 sectors, collect all 4 hardware fragments (`BUS` -> `NPU` -> `KEY` -> `SHELL`), neutralize active vulnerabilities, and reach the Core Uplink.",
-        f"- **Current Sector Lock:** Collect **`[{req_mod}]`** (phosphor-green cache) or neutralize every amber/crimson **Active Vuln** on the floor to open the violet **Firewall Gate**.",
-        "- **Tactical Actions:**",
-        "  - **`[SCAN]`**: Reveal hidden crimson honeypots within 2 tiles and cool Threat by 4%.",
-        "  - **`[PATCH]`**: Cleanly neutralize an adjacent vulnerability using `1 PTCH` charge (lowers Threat, grants `+5 CMP`).",
-        "  - **`[EXPLOIT]`**: Burn Compute for a zero-day takedown when out of patches (raises Threat%).",
-        "  - **`[SNAP]`**: Emergency state rollback to your last clean checkpoint.",
+        "- **Battleship Chains:** 4 hidden multi-tile exploit chains (`KERN-RCE` 4x, `AUTH-BYP` 3x, `SQLI-WORM` 2x, `SSRF-PIV` 2x = 11 total segments) are lurking in the 7x7 sector.",
+        "- **Minesweeper Radar:** Missing a chain isn't wasted! Every miss reveals the exact count (`1`-`8`) of vulnerability segments in the 8 surrounding tiles, and `0`-count zones **auto-cascade** open in a single click.",
+        "- **Sink to Patch:** Hit every segment of an exploit chain (`💥`) to sink &amp; patch it (`✅`) and install its hardware module (`[BUS]`, `[NPU]`, `[KEY]`, `[SHELL]`) into the Cyberdeck.",
         "",
-        "| Turn | Sector | Action | Operator |",
+        "| Probe | Target | Outcome | Researcher |",
         "| :--- | :--- | :--- | :--- |",
         recent_rows,
         "",
-        f"**Top Operators:** {lb_inline}",
+        f"**Top Researchers:** {lb_inline}",
         "</details>",
         END_MARKER,
     ]
@@ -152,7 +198,6 @@ def sync_files(state: dict[str, Any], repo: str = DEFAULT_REPO) -> None:
     save_state(STATE_PATH, state)
     BOARDS_DIR.mkdir(parents=True, exist_ok=True)
     target_svg = BOARDS_DIR / board_filename(state)
-    # Prune older board-*.svg files so only the active turn's SVG lives in the tree
     for old_svg in BOARDS_DIR.glob("board-*.svg"):
         if old_svg != target_svg:
             old_svg.unlink()
@@ -178,42 +223,54 @@ def sync_files(state: dict[str, Any], repo: str = DEFAULT_REPO) -> None:
 
 def parse_issue_command(title: str) -> str | None:
     """
-    Accepts `cyberdeck|CMD` or `cyberdeck|CMD|RUN|TURN`.
+    Accepts `cyberdeck|<CMD>` or `strike|<CMD>` with optional `|<RUN>|<TURN>`.
+    Examples: `cyberdeck|D4|1|2`, `cyberdeck|SONAR|1|2`, `cyberdeck|NEW|1|15`
     """
-    m = re.match(r"^cyberdeck\|([A-Za-z]+)(?:\|\d+\|\d+)?$", title.strip(), re.IGNORECASE)
+    m = re.match(
+        r"^(?:cyberdeck|strike)\|([A-Za-z0-9]+)(?:\|\d+\|\d+)?$",
+        title.strip(),
+        re.IGNORECASE,
+    )
     if not m:
         return None
     return m.group(1).upper()
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Cyberdeck Vulnerability Run CLI")
-    parser.add_argument("--init", action="store_true", help="Initialize fresh state.json, SVG, and README")
-    parser.add_argument("--render", action="store_true", help="Re-render SVG and README from current state.json")
-    parser.add_argument("--cmd", type=str, help="Execute command directly (N, S, E, W, SCAN, PATCH, EXPLOIT, SNAP, NEW)")
+    parser = argparse.ArgumentParser(description="Zero-Day Strike CLI")
+    parser.add_argument("--init", action="store_true", help="Initialize fresh Board #001")
+    parser.add_argument("--render", action="store_true", help="Re-render SVG and README from state.json")
+    parser.add_argument("--cmd", type=str, help="Execute command directly (A1..G7, SONAR, NEW)")
     parser.add_argument("--issue-title", type=str, help="Parse command from GitHub Issue title")
     parser.add_argument("--actor", type=str, default="FantasticRo", help="GitHub username of player")
     parser.add_argument("--repo", type=str, default=DEFAULT_REPO, help="owner/repo for issue links")
     args = parser.parse_args()
 
     if args.init:
-        state = new_game_state(run_number=1, starter=args.actor)
+        existing_lb = {}
+        if STATE_PATH.exists():
+            try:
+                old = load_state(STATE_PATH)
+                existing_lb = old.get("leaderboard", {})
+            except Exception:
+                existing_lb = {}
+        state = new_game_state(run_number=1, leaderboard=existing_lb, starter=args.actor)
         sync_files(state, repo=args.repo)
-        print("Initialized Cyberdeck Run #001 and rendered cyberdeck-board.svg + README.md")
+        print("Initialized Zero-Day Strike Board #001 and rendered SVG + README.md")
         return 0
 
     state = load_state(STATE_PATH)
 
     if args.render:
         sync_files(state, repo=args.repo)
-        print("Rendered cyberdeck-board.svg + README.md from existing state.json")
+        print("Rendered SVG + README.md from existing state.json")
         return 0
 
     cmd = args.cmd
     if args.issue_title:
         cmd = parse_issue_command(args.issue_title)
         if not cmd:
-            print(f"INVALID_TITLE: Could not parse Cyberdeck command from '{args.issue_title}'", file=sys.stderr)
+            print(f"INVALID_TITLE: Could not parse command from '{args.issue_title}'", file=sys.stderr)
             return 2
 
     if cmd:

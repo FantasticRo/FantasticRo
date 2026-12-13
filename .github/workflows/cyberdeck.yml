@@ -1,4 +1,4 @@
-name: Cyberdeck Vulnerability Run
+name: Zero-Day Strike (Shop Jig 002)
 
 on:
   issues:
@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "Command to execute (N, S, E, W, SCAN, PATCH, EXPLOIT, SNAP, NEW)"
+        description: "Coordinate or tactical command (A1..G7, SONAR, NEW)"
         required: true
-        default: "SCAN"
+        default: "D4"
 
 permissions:
   contents: write
@@ -23,7 +23,9 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       startsWith(github.event.issue.title, 'cyberdeck|') ||
-      startsWith(github.event.issue.title, 'CYBERDECK|')
+      startsWith(github.event.issue.title, 'CYBERDECK|') ||
+      startsWith(github.event.issue.title, 'strike|') ||
+      startsWith(github.event.issue.title, 'STRIKE|')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -37,7 +39,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Execute Cyberdeck turn and render 8-bit SVG
+      - name: Execute Zero-Day Strike probe and render 8-bit SVG
         id: engine
         continue-on-error: true
         env:
@@ -61,7 +63,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           exit $CODE
 
-      - name: Commit updated state, SVG board, and README
+      - name: Commit updated state, per-turn SVG board, and README
         if: steps.engine.outputs.exit_code == '0'
         env:
           ACTOR: ${{ github.actor }}
@@ -72,7 +74,7 @@ jobs:
           git add -A cyberdeck/ README.md
           git rm --ignore-unmatch cyberdeck-board.svg || true
           if ! git diff --cached --quiet; then
-            git commit -m "game(cyberdeck): @${ACTOR} -> ${RESULT_MSG}"
+            git commit -m "game(strike): @${ACTOR} -> ${RESULT_MSG}"
             git pull --rebase origin main
             git push origin main
           fi
@@ -87,12 +89,13 @@ jobs:
           EXIT_CODE: ${{ steps.engine.outputs.exit_code }}
           RESULT_MSG: ${{ steps.engine.outputs.result }}
         run: |
+          PROFILE_OWNER="${REPO%%/*}"
           if [ "$EXIT_CODE" = "0" ]; then
-            BODY="⚡ **Turn executed for @${ACTOR}!** (${RESULT_MSG})"$'\n\n'"Return to the [Profile README](https://github.com/${REPO}#shop-jig-002--cyberdeck-vulnerability-run-community-8-bit-rpg) to view the updated 8-bit Cyberdeck board."
+            BODY="🎯 **Probe resolved for @${ACTOR}!** (\`${RESULT_MSG}\`)"$'\n\n'"Return to [@${PROFILE_OWNER}'s Profile](https://github.com/${PROFILE_OWNER}) to see the updated 8-bit Zero-Day Strike radar!"
             gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$BODY"
             gh issue close "$ISSUE_NUM" --repo "$REPO" --reason completed
           else
-            BODY="⚠️ **Move rejected for @${ACTOR}:** \`${RESULT_MSG}\`"$'\n\n'"Check the [Profile README](https://github.com/${REPO}) for currently active commands and try again."
+            BODY="⚠️ **Probe rejected for @${ACTOR}:** \`${RESULT_MSG}\`"$'\n\n'"Return to [@${PROFILE_OWNER}'s Profile](https://github.com/${PROFILE_OWNER}) and pick any unprobed coordinate."
             gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$BODY"
             gh issue close "$ISSUE_NUM" --repo "$REPO" --reason "not planned"
           fi

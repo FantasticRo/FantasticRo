@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 496" width="900" height="496" shape-rendering="crispEdges" role="img" aria-label="Zero-Day Strike 8-Bit Battleship Vulnerability Board">
+  <defs>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="2" fill="#000000" fill-opacity="0.08"/>
+    </pattern>
+    <g id="spr-fog">
+      <path d="M0 0h30v2h-30zM0 2h2v2h-2zM0 4h2v2h-2zM0 6h2v2h-2zM6 6h20v2h-20zM0 8h2v2h-2zM6 8h2v2h-2zM24 8h2v2h-2zM0 10h2v2h-2zM6 10h2v2h-2zM24 10h2v2h-2zM0 12h2v2h-2zM6 12h2v2h-2zM12 12h8v2h-8zM24 12h2v2h-2zM0 14h2v2h-2zM6 14h2v2h-2zM12 14h2v2h-2zM18 14h2v2h-2zM24 14h2v2h-2zM0 16h2v2h-2zM6 16h2v2h-2zM12 16h2v2h-2zM18 16h2v2h-2zM24 16h2v2h-2zM0 18h2v2h-2zM6 18h2v2h-2zM12 18h8v2h-8zM24 18h2v2h-2zM0 20h2v2h-2zM6 20h2v2h-2zM24 20h2v2h-2zM0 22h2v2h-2zM6 22h2v2h-2zM24 22h2v2h-2zM0 24h2v2h-2zM6 24h20v2h-20zM0 26h2v2h-2zM0 28h2v2h-2z" fill="#1b2847"/>
+      <path d="M30 0h2v2h-2zM30 2h2v2h-2zM30 4h2v2h-2zM30 6h2v2h-2zM30 8h2v2h-2zM30 10h2v2h-2zM30 12h2v2h-2zM30 14h2v2h-2zM30 16h2v2h-2zM30 18h2v2h-2zM30 20h2v2h-2zM30 22h2v2h-2zM30 24h2v2h-2zM30 26h2v2h-2zM2 28h30v2h-30zM0 30h32v2h-32z" fill="#05070d"/>
+      <path d="M2 2h28v2h-28zM2 4h2v2h-2zM28 4h2v2h-2zM2 6h2v2h-2zM28 6h2v2h-2zM2 8h2v2h-2zM28 8h2v2h-2zM2 10h2v2h-2zM28 10h2v2h-2zM2 12h2v2h-2zM28 12h2v2h-2zM2 14h2v2h-2zM14 14h4v2h-4zM28 14h2v2h-2zM2 16h2v2h-2zM14 16h4v2h-4zM28 16h2v2h-2zM2 18h2v2h-2zM28 18h2v2h-2zM2 20h2v2h-2zM28 20h2v2h-2zM2 22h2v2h-2zM28 22h2v2h-2zM2 24h2v2h-2zM28 24h2v2h-2zM2 26h2v2h-2zM28 26h2v2h-2z" fill="#2a3f6e"/>
+      <path d="M4 4h24v2h-24zM4 6h2v2h-2zM26 6h2v2h-2zM4 8h2v2h-2zM8 8h16v2h-16zM26 8h2v2h-2zM4 10h2v2h-2zM8 10h16v2h-16zM26 10h2v2h-2zM4 12h2v2h-2zM8 12h4v2h-4zM20 12h4v2h-4zM26 12h2v2h-2zM4 14h2v2h-2zM8 14h4v2h-4zM20 14h4v2h-4zM26 14h2v2h-2zM4 16h2v2h-2zM8 16h4v2h-4zM20 16h4v2h-4zM26 16h2v2h-2zM4 18h2v2h-2zM8 18h4v2h-4zM20 18h4v2h-4zM26 18h2v2h-2zM4 20h2v2h-2zM8 20h16v2h-16zM26 20h2v2h-2zM4 22h2v2h-2zM8 22h16v2h-16zM26 22h2v2h-2zM4 24h2v2h-2zM26 24h2v2h-2zM4 26h24v2h-24z" fill="#0e1528"/>
+    </g>
+    <g id="spr-clear_0">
+      <path d="M0 0h32v2h-32zM0 2h2v2h-2zM30 2h2v2h-2zM0 4h2v2h-2zM30 4h2v2h-2zM0 6h2v2h-2zM30 6h2v2h-2zM0 8h2v2h-2zM30 8h2v2h-2zM0 10h2v2h-2zM30 10h2v2h-2zM0 12h2v2h-2zM30 12h2v2h-2zM0 14h2v2h-2zM30 14h2v2h-2zM0 16h2v2h-2zM30 16h2v2h-2zM0 18h2v2h-2zM30 18h2v2h-2zM0 20h2v2h-2zM30 20h2v2h-2zM0 22h2v2h-2zM30 22h2v2h-2zM0 24h2v2h-2zM30 24h2v2h-2zM0 26h2v2h-2zM30 26h2v2h-2zM0 28h32v2h-32zM0 30h32v2h-32z" fill="#05070d"/>
+      <path d="M2 2h28v2h-28zM2 4h28v2h-28zM2 6h8v2h-8zM12 6h8v2h-8zM22 6h8v2h-8zM2 8h8v2h-8zM12 8h8v2h-8zM22 8h8v2h-8zM2 10h28v2h-28zM2 12h12v2h-12zM18 12h12v2h-12zM2 14h12v2h-12zM18 14h12v2h-12zM2 16h28v2h-28zM2 18h8v2h-8zM12 18h8v2h-8zM22 18h8v2h-8zM2 20h8v2h-8zM12 20h8v2h-8zM22 20h8v2h-8zM2 22h28v2h-28zM2 24h28v2h-28zM2 26h28v2h-28z" fill="#080b14"/>
+      <path d="M10 6h2v2h-2zM20 6h2v2h-2zM10 8h2v2h-2zM20 8h2v2h-2zM14 12h4v2h-4zM14 14h4v2h-4zM10 18h2v2h-2zM20 18h2v2h-2zM10 20h2v2h-2zM20 20h2v2h-2z" fill="#1b2847"/>
+    </g>
+    <g id="spr-radar_bg">
+      <path d="M0 0h32v2h-32zM0 2h2v2h-2zM30 2h2v2h-2zM0 4h2v2h-2zM30 4h2v2h-2zM0 6h2v2h-2zM30 6h2v2h-2zM0 8h2v2h-2zM30 8h2v2h-2zM0 10h2v2h-2zM30 10h2v2h-2zM0 12h2v2h-2zM30 12h2v2h-2zM0 14h2v2h-2zM30 14h2v2h-2zM0 16h2v2h-2zM30 16h2v2h-2zM0 18h2v2h-2zM30 18h2v2h-2zM0 20h2v2h-2zM30 20h2v2h-2zM0 22h2v2h-2zM30 22h2v2h-2zM0 24h2v2h-2zM30 24h2v2h-2zM0 26h2v2h-2zM30 26h2v2h-2zM0 28h2v2h-2zM30 28h2v2h-2zM0 30h32v2h-32z" fill="#05070d"/>
+      <path d="M2 2h28v2h-28zM2 4h2v2h-2zM28 4h2v2h-2zM2 6h2v2h-2zM28 6h2v2h-2zM2 8h2v2h-2zM28 8h2v2h-2zM2 10h2v2h-2zM28 10h2v2h-2zM2 12h2v2h-2zM28 12h2v2h-2zM2 14h2v2h-2zM28 14h2v2h-2zM2 16h2v2h-2zM28 16h2v2h-2zM2 18h2v2h-2zM28 18h2v2h-2zM2 20h2v2h-2zM28 20h2v2h-2zM2 22h2v2h-2zM28 22h2v2h-2zM2 24h2v2h-2zM28 24h2v2h-2zM2 26h2v2h-2zM28 26h2v2h-2zM2 28h28v2h-28z" fill="#1b2847"/>
+      <path d="M4 4h24v2h-24zM4 6h24v2h-24zM4 8h24v2h-24zM4 10h24v2h-24zM4 12h24v2h-24zM4 14h24v2h-24zM4 16h24v2h-24zM4 18h24v2h-24zM4 20h24v2h-24zM4 22h24v2h-24zM4 24h24v2h-24zM4 26h24v2h-24z" fill="#080b14"/>
+    </g>
+    <g id="spr-vuln_hit">
+      <path d="M0 0h32v2h-32zM0 2h2v2h-2zM30 2h2v2h-2zM0 4h2v2h-2zM30 4h2v2h-2zM0 6h2v2h-2zM30 6h2v2h-2zM0 8h2v2h-2zM30 8h2v2h-2zM0 10h2v2h-2zM30 10h2v2h-2zM0 12h2v2h-2zM30 12h2v2h-2zM0 14h2v2h-2zM14 14h4v2h-4zM30 14h2v2h-2zM0 16h2v2h-2zM14 16h4v2h-4zM30 16h2v2h-2zM0 18h2v2h-2zM30 18h2v2h-2zM0 20h2v2h-2zM30 20h2v2h-2zM0 22h2v2h-2zM30 22h2v2h-2zM0 24h2v2h-2zM30 24h2v2h-2zM0 26h2v2h-2zM30 26h2v2h-2zM0 28h2v2h-2zM30 28h2v2h-2zM0 30h32v2h-32z" fill="#05070d"/>
+      <path d="M2 2h6v2h-6zM24 2h6v2h-6zM2 4h4v2h-4zM10 4h12v2h-12zM26 4h4v2h-4zM2 6h2v2h-2zM8 6h4v2h-4zM20 6h4v2h-4zM28 6h2v2h-2zM6 8h4v2h-4zM22 8h4v2h-4zM6 10h2v2h-2zM24 10h2v2h-2zM4 12h4v2h-4zM26 12h2v2h-2zM4 14h4v2h-4zM26 14h2v2h-2zM4 16h4v2h-4zM26 16h2v2h-2zM4 18h4v2h-4zM26 18h2v2h-2zM6 20h2v2h-2zM24 20h2v2h-2zM6 22h4v2h-4zM22 22h4v2h-4zM2 24h2v2h-2zM8 24h4v2h-4zM20 24h4v2h-4zM28 24h2v2h-2zM2 26h4v2h-4zM10 26h12v2h-12zM26 26h4v2h-4zM2 28h6v2h-6zM24 28h6v2h-6z" fill="#ffb703"/>
+      <path d="M12 6h8v2h-8zM10 8h12v2h-12zM8 10h6v2h-6zM18 10h6v2h-6zM8 12h4v2h-4zM22 12h4v2h-4zM8 14h4v2h-4zM22 14h4v2h-4zM8 16h4v2h-4zM22 16h4v2h-4zM8 18h4v2h-4zM22 18h4v2h-4zM8 20h6v2h-6zM18 20h6v2h-6zM10 22h12v2h-12zM12 24h8v2h-8z" fill="#ff2a6d"/>
+      <path d="M14 10h4v2h-4zM12 12h10v2h-10zM12 14h2v2h-2zM18 14h4v2h-4zM12 16h2v2h-2zM18 16h4v2h-4zM12 18h10v2h-10zM14 20h4v2h-4z" fill="#e6f4f1"/>
+    </g>
+    <g id="spr-chain_patched">
+      <path d="M0 0h32v2h-32zM0 2h2v2h-2zM30 2h2v2h-2zM0 4h2v2h-2zM30 4h2v2h-2zM0 6h2v2h-2zM30 6h2v2h-2zM0 8h2v2h-2zM30 8h2v2h-2zM0 10h2v2h-2zM30 10h2v2h-2zM0 12h2v2h-2zM30 12h2v2h-2zM0 14h2v2h-2zM30 14h2v2h-2zM0 16h2v2h-2zM30 16h2v2h-2zM0 18h2v2h-2zM30 18h2v2h-2zM0 20h2v2h-2zM30 20h2v2h-2zM0 22h2v2h-2zM30 22h2v2h-2zM0 24h2v2h-2zM30 24h2v2h-2zM0 26h2v2h-2zM30 26h2v2h-2zM0 28h2v2h-2zM30 28h2v2h-2zM0 30h32v2h-32z" fill="#05070d"/>
+      <path d="M2 2h28v2h-28zM2 4h2v2h-2zM28 4h2v2h-2zM2 6h2v2h-2zM6 6h20v2h-20zM28 6h2v2h-2zM2 8h2v2h-2zM6 8h2v2h-2zM24 8h2v2h-2zM28 8h2v2h-2zM2 10h2v2h-2zM6 10h2v2h-2zM20 10h4v2h-4zM26 10h2v2h-2zM2 12h2v2h-2zM6 12h2v2h-2zM18 12h6v2h-6zM26 12h2v2h-2zM2 14h2v2h-2zM6 14h2v2h-2zM10 14h4v2h-4zM16 14h6v2h-6zM26 14h2v2h-2zM2 16h2v2h-2zM6 16h2v2h-2zM10 16h8v2h-8zM26 16h2v2h-2zM2 18h2v2h-2zM6 18h2v2h-2zM12 18h6v2h-6zM26 18h2v2h-2zM2 20h2v2h-2zM6 20h2v2h-2zM14 20h2v2h-2zM26 20h2v2h-2zM2 22h2v2h-2zM6 22h2v2h-2zM24 22h2v2h-2zM28 22h2v2h-2zM2 24h2v2h-2zM6 24h20v2h-20zM28 24h2v2h-2zM2 26h2v2h-2zM28 26h2v2h-2zM2 28h28v2h-28z" fill="#39ff14"/>
+      <path d="M4 4h24v2h-24zM4 6h2v2h-2zM26 6h2v2h-2zM4 8h2v2h-2zM8 8h16v2h-16zM26 8h2v2h-2zM4 10h2v2h-2zM8 10h12v2h-12zM24 10h2v2h-2zM28 10h2v2h-2zM4 12h2v2h-2zM8 12h10v2h-10zM24 12h2v2h-2zM28 12h2v2h-2zM4 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM22 14h4v2h-4zM28 14h2v2h-2zM4 16h2v2h-2zM8 16h2v2h-2zM18 16h8v2h-8zM28 16h2v2h-2zM4 18h2v2h-2zM8 18h4v2h-4zM18 18h8v2h-8zM28 18h2v2h-2zM4 20h2v2h-2zM8 20h6v2h-6zM16 20h10v2h-10zM28 20h2v2h-2zM4 22h2v2h-2zM8 22h16v2h-16zM26 22h2v2h-2zM4 24h2v2h-2zM26 24h2v2h-2zM4 26h24v2h-24z" fill="#113d1e"/>
+    </g>
+    <g id="num-1">
+      <path d="M15 9h2v2h-2zM13 11h2v2h-2zM15 11h2v2h-2zM15 13h2v2h-2zM15 15h2v2h-2zM15 17h2v2h-2zM15 19h2v2h-2zM13 21h2v2h-2zM15 21h2v2h-2zM17 21h2v2h-2z" fill="#00f5d4"/>
+    </g>
+    <g id="num-2">
+      <path d="M13 9h2v2h-2zM15 9h2v2h-2zM17 9h2v2h-2zM11 11h2v2h-2zM19 11h2v2h-2zM19 13h2v2h-2zM15 15h2v2h-2zM17 15h2v2h-2zM13 17h2v2h-2zM11 19h2v2h-2zM11 21h2v2h-2zM13 21h2v2h-2zM15 21h2v2h-2zM17 21h2v2h-2zM19 21h2v2h-2z" fill="#4cc9f0"/>
+    </g>
+    <g id="num-3">
+      <path d="M11 9h2v2h-2zM13 9h2v2h-2zM15 9h2v2h-2zM17 9h2v2h-2zM19 11h2v2h-2zM19 13h2v2h-2zM13 15h2v2h-2zM15 15h2v2h-2zM17 15h2v2h-2zM19 17h2v2h-2zM19 19h2v2h-2zM11 21h2v2h-2zM13 21h2v2h-2zM15 21h2v2h-2zM17 21h2v2h-2z" fill="#ffb703"/>
+    </g>
+    <g id="num-4">
+      <path d="M11 9h2v2h-2zM19 9h2v2h-2zM11 11h2v2h-2zM19 11h2v2h-2zM11 13h2v2h-2zM19 13h2v2h-2zM11 15h2v2h-2zM13 15h2v2h-2zM15 15h2v2h-2zM17 15h2v2h-2zM19 15h2v2h-2zM19 17h2v2h-2zM19 19h2v2h-2zM19 21h2v2h-2z" fill="#ff2a6d"/>
+    </g>
+    <g id="num-5">
+      <path d="M11 9h2v2h-2zM13 9h2v2h-2zM15 9h2v2h-2zM17 9h2v2h-2zM19 9h2v2h-2zM11 11h2v2h-2zM11 13h2v2h-2zM13 13h2v2h-2zM15 13h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM19 17h2v2h-2zM11 19h2v2h-2zM19 19h2v2h-2zM13 21h2v2h-2zM15 21h2v2h-2zM17 21h2v2h-2z" fill="#ff2a6d"/>
+    </g>
+    <g id="num-6">
+      <path d="M13 9h2v2h-2zM15 9h2v2h-2zM17 9h2v2h-2zM11 11h2v2h-2zM11 13h2v2h-2zM13 13h2v2h-2zM15 13h2v2h-2zM17 13h2v2h-2zM11 15h2v2h-2zM19 15h2v2h-2zM11 17h2v2h-2zM19 17h2v2h-2zM11 19h2v2h-2zM19 19h2v2h-2zM13 21h2v2h-2zM15 21h2v2h-2zM17 21h2v2h-2z" fill="#ff2a6d"/>
+    </g>
+    <g id="num-7">
+      <path d="M11 9h2v2h-2zM13 9h2v2h-2zM15 9h2v2h-2zM17 9h2v2h-2zM19 9h2v2h-2zM19 11h2v2h-2zM17 13h2v2h-2zM15 15h2v2h-2zM13 17h2v2h-2zM13 19h2v2h-2zM13 21h2v2h-2z" fill="#e6f4f1"/>
+    </g>
+    <g id="num-8">
+      <path d="M13 9h2v2h-2zM15 9h2v2h-2zM17 9h2v2h-2zM11 11h2v2h-2zM19 11h2v2h-2zM11 13h2v2h-2zM19 13h2v2h-2zM13 15h2v2h-2zM15 15h2v2h-2zM17 15h2v2h-2zM11 17h2v2h-2zM19 17h2v2h-2zM11 19h2v2h-2zM19 19h2v2h-2zM13 21h2v2h-2zM15 21h2v2h-2zM17 21h2v2h-2z" fill="#e6f4f1"/>
+    </g>
+  </defs>
+  <rect x="0" y="0" width="900" height="496" fill="#05070d"/>
+  <rect x="2" y="2" width="896" height="492" fill="#080b14" stroke="#1b2847" stroke-width="2"/>
+<rect x="14" y="16" width="326" height="332" fill="#080b14"/>
+<rect x="16" y="16" width="322" height="2" fill="#e6f4f1"/>
+<rect x="16" y="346" width="322" height="2" fill="#e6f4f1"/>
+<rect x="14" y="18" width="2" height="328" fill="#e6f4f1"/>
+<rect x="338" y="18" width="2" height="328" fill="#e6f4f1"/>
+<rect x="16" y="18" width="2" height="2" fill="#e6f4f1"/>
+<rect x="336" y="18" width="2" height="2" fill="#e6f4f1"/>
+<rect x="16" y="344" width="2" height="2" fill="#e6f4f1"/>
+<rect x="336" y="344" width="2" height="2" fill="#e6f4f1"/>
+<rect x="19" y="21" width="316" height="322" fill="none" stroke="#00f5d4" stroke-width="1"/>
+<rect x="30" y="12" width="158" height="15" fill="#080b14"/>
+<text x="38" y="23" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#00f5d4">SECTOR RADAR [7X7]</text>
+<text x="75" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">1</text>
+<text x="113" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">2</text>
+<text x="151" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">3</text>
+<text x="189" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">4</text>
+<text x="227" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">5</text>
+<text x="265" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">6</text>
+<text x="303" y="52" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">7</text>
+<text x="40" y="86" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">A</text>
+<text x="40" y="124" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">B</text>
+<text x="40" y="162" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">C</text>
+<text x="40" y="200" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">D</text>
+<text x="40" y="238" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">E</text>
+<text x="40" y="276" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">F</text>
+<text x="40" y="314" text-anchor="middle" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13" font-weight="700" fill="#00f5d4">G</text>
+<rect x="54" y="60" width="270" height="270" fill="#05070d" stroke="#273b66" stroke-width="1"/>
+<rect x="56" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="59" y="65"/>
+<rect x="94" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="97" y="65"/>
+<rect x="132" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="65"/>
+<rect x="170" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="65"/>
+<rect x="208" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="65"/>
+<rect x="246" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="65"/>
+<rect x="284" y="62" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="65"/>
+<rect x="56" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="59" y="103"/>
+<rect x="94" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="97" y="103"/>
+<rect x="132" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="103"/>
+<rect x="170" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="103"/>
+<rect x="208" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="103"/>
+<rect x="246" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="103"/>
+<rect x="284" y="100" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="103"/>
+<rect x="56" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-radar_bg" x="59" y="141"/>
+  <use href="#num-2" x="59" y="141"/>
+<rect x="94" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-radar_bg" x="97" y="141"/>
+  <use href="#num-3" x="97" y="141"/>
+<rect x="132" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="141"/>
+<rect x="170" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="141"/>
+<rect x="208" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="141"/>
+<rect x="246" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="141"/>
+<rect x="284" y="138" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="141"/>
+<rect x="56" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-clear_0" x="59" y="179"/>
+<rect x="94" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-radar_bg" x="97" y="179"/>
+  <use href="#num-1" x="97" y="179"/>
+<rect x="132" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="179"/>
+<rect x="170" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="179"/>
+<rect x="208" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="179"/>
+<rect x="246" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="179"/>
+<rect x="284" y="176" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="179"/>
+<rect x="56" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-clear_0" x="59" y="217"/>
+<rect x="94" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-radar_bg" x="97" y="217"/>
+  <use href="#num-1" x="97" y="217"/>
+<rect x="132" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="217"/>
+<rect x="170" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="217"/>
+<rect x="208" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="217"/>
+<rect x="246" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="217"/>
+<rect x="284" y="214" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="217"/>
+<rect x="56" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-clear_0" x="59" y="255"/>
+<rect x="94" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-radar_bg" x="97" y="255"/>
+  <use href="#num-1" x="97" y="255"/>
+<rect x="132" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="255"/>
+<rect x="170" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="255"/>
+<rect x="208" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="255"/>
+<rect x="246" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="255"/>
+<rect x="284" y="252" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="255"/>
+<rect x="56" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-clear_0" x="59" y="293"/>
+<rect x="94" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-radar_bg" x="97" y="293"/>
+  <use href="#num-1" x="97" y="293"/>
+<rect x="132" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="135" y="293"/>
+<rect x="170" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="173" y="293"/>
+<rect x="208" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="211" y="293"/>
+<rect x="246" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="249" y="293"/>
+<rect x="284" y="290" width="38" height="38" fill="#070a12" stroke="#111a30" stroke-width="1"/>
+  <use href="#spr-fog" x="287" y="293"/>
+<rect x="352" y="16" width="534" height="332" fill="#080b14"/>
+<rect x="354" y="16" width="530" height="2" fill="#e6f4f1"/>
+<rect x="354" y="346" width="530" height="2" fill="#e6f4f1"/>
+<rect x="352" y="18" width="2" height="328" fill="#e6f4f1"/>
+<rect x="884" y="18" width="2" height="328" fill="#e6f4f1"/>
+<rect x="354" y="18" width="2" height="2" fill="#e6f4f1"/>
+<rect x="882" y="18" width="2" height="2" fill="#e6f4f1"/>
+<rect x="354" y="344" width="2" height="2" fill="#e6f4f1"/>
+<rect x="882" y="344" width="2" height="2" fill="#e6f4f1"/>
+<rect x="357" y="21" width="524" height="322" fill="none" stroke="#00f5d4" stroke-width="1"/>
+<rect x="368" y="12" width="213" height="15" fill="#080b14"/>
+<text x="376" y="23" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#00f5d4">EXPLOIT FLEET &amp; TELEMETRY</text>
+<text x="372" y="50" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#8b9ea6">BOARD <tspan fill="#e6f4f1">#001</tspan></text>
+<text x="490" y="50" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#8b9ea6">PROBES <tspan fill="#00f5d4">00</tspan></text>
+<text x="608" y="50" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#8b9ea6">HITS <tspan fill="#ffb703">00/11</tspan></text>
+<text x="738" y="50" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#8b9ea6">FOG <tspan fill="#e6f4f1">39</tspan> LEFT</text>
+<rect x="372" y="60" width="494" height="1" fill="#1b2847"/>
+<text x="372" y="84" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#00f5d4">ZERO-DAYS FOUND</text>
+<rect x="520" y="70" width="240" height="18" fill="#05070d" stroke="#273b66" stroke-width="1"/>
+<rect x="522" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="543" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="564" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="585" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="606" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="627" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="648" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="669" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="690" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="711" y="72" width="18" height="14" fill="#121b33"/>
+<rect x="732" y="72" width="18" height="14" fill="#121b33"/>
+<text x="772" y="84" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#e6f4f1">ACC 100%</text>
+<rect x="372" y="100" width="494" height="156" fill="#060911" stroke="#1b2847" stroke-width="1"/>
+<text x="384" y="118" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#8b9ea6">TARGET EXPLOIT CHAINS (SINK ALL SEGMENTS TO PATCH)</text>
+<text x="384" y="142" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#e6f4f1">KERN-RCE</text>
+<rect x="508" y="129" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="534" y="129" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="560" y="129" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="586" y="129" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<text x="638" y="142" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#5d7881">HIDDEN (4 TILES)</text>
+<text x="384" y="172" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#e6f4f1">AUTH-BYP</text>
+<rect x="508" y="159" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="534" y="159" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="560" y="159" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<text x="638" y="172" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#5d7881">HIDDEN (3 TILES)</text>
+<text x="384" y="202" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#e6f4f1">SQLI-WORM</text>
+<rect x="508" y="189" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="534" y="189" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<text x="638" y="202" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#5d7881">HIDDEN (2 TILES)</text>
+<text x="384" y="232" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#e6f4f1">SSRF-PIV</text>
+<rect x="508" y="219" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<rect x="534" y="219" width="20" height="14" fill="#121b33" stroke="#273b66" stroke-width="1"/>
+<text x="638" y="232" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#5d7881">HIDDEN (2 TILES)</text>
+<rect x="372" y="266" width="494" height="68" fill="#060911" stroke="#1b2847" stroke-width="1"/>
+<text x="384" y="282" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1" fill="#8b9ea6">CYBERDECK HARDWARE MODULES (UNLOCKED BY SINKING CHAINS)</text>
+<rect x="384" y="290" width="110" height="36" fill="#0b1020" stroke="#273b66" stroke-width="1"/>
+<rect x="480" y="295" width="6" height="6" fill="#1b2847"/>
+<text x="392" y="305" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#5d7881">[BUS]</text>
+<text x="392" y="319" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="9" font-weight="700" fill="#3b4d6b">SSRF-PIV (2X)</text>
+<rect x="504" y="290" width="110" height="36" fill="#0b1020" stroke="#273b66" stroke-width="1"/>
+<rect x="600" y="295" width="6" height="6" fill="#1b2847"/>
+<text x="512" y="305" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#5d7881">[NPU]</text>
+<text x="512" y="319" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="9" font-weight="700" fill="#3b4d6b">SQLI-WORM (2X)</text>
+<rect x="624" y="290" width="110" height="36" fill="#0b1020" stroke="#273b66" stroke-width="1"/>
+<rect x="720" y="295" width="6" height="6" fill="#1b2847"/>
+<text x="632" y="305" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#5d7881">[KEY]</text>
+<text x="632" y="319" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="9" font-weight="700" fill="#3b4d6b">AUTH-BYP (3X)</text>
+<rect x="744" y="290" width="110" height="36" fill="#0b1020" stroke="#273b66" stroke-width="1"/>
+<rect x="840" y="295" width="6" height="6" fill="#1b2847"/>
+<text x="752" y="305" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#5d7881">[SHELL]</text>
+<text x="752" y="319" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="9" font-weight="700" fill="#3b4d6b">KERN-RCE (4X)</text>
+<rect x="14" y="360" width="872" height="122" fill="#080b14"/>
+<rect x="16" y="360" width="868" height="2" fill="#e6f4f1"/>
+<rect x="16" y="480" width="868" height="2" fill="#e6f4f1"/>
+<rect x="14" y="362" width="2" height="118" fill="#e6f4f1"/>
+<rect x="884" y="362" width="2" height="118" fill="#e6f4f1"/>
+<rect x="16" y="362" width="2" height="2" fill="#e6f4f1"/>
+<rect x="882" y="362" width="2" height="2" fill="#e6f4f1"/>
+<rect x="16" y="478" width="2" height="2" fill="#e6f4f1"/>
+<rect x="882" y="478" width="2" height="2" fill="#e6f4f1"/>
+<rect x="19" y="365" width="862" height="112" fill="none" stroke="#00f5d4" stroke-width="1"/>
+<rect x="30" y="356" width="189" height="15" fill="#080b14"/>
+<text x="38" y="367" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#00f5d4">RADAR KEY &amp; STRIKE LOG</text>
+<rect x="32" y="380" width="246" height="86" fill="#0c1222" stroke="#273b66" stroke-width="1"/>
+<rect x="44" y="391" width="12" height="12" fill="#ff2a6d" stroke="#ffb703" stroke-width="1"/>
+<text x="64" y="401" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11" font-weight="700" fill="#ffb703">ACTIVE ZERO-DAY HIT</text>
+<rect x="44" y="411" width="12" height="12" fill="#39ff14" stroke="#113d1e" stroke-width="1"/>
+<text x="64" y="421" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11" font-weight="700" fill="#39ff14">SUNK &amp; PATCHED CHAIN</text>
+<rect x="44" y="431" width="12" height="12" fill="#080b14" stroke="#00f5d4" stroke-width="1"/>
+<text x="47" y="441" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="10" font-weight="700" fill="#00f5d4">2</text>
+<text x="64" y="441" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11" font-weight="700" fill="#e6f4f1">ADJACENT VULNS (1-8)</text>
+<text x="44" y="459" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#8b9ea6">LAST OP: <tspan fill="#00f5d4">@FantasticRo</tspan></text>
+<rect x="290" y="380" width="580" height="86" fill="#060911" stroke="#1b2847" stroke-width="1"/>
+<text x="304" y="404" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#7da4ad">  BOARD #001 ONLINE: 7X7 ZERO-DAY STRIKE.</text>
+<text x="304" y="428" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#7da4ad">  BOOT SCAN @ D1 CLEARED 10 SAFE NODES.</text>
+<text x="304" y="452" font-family="'Courier New', Consolas, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#e6f4f1">&gt; CLICK ANY COORDINATE BELOW TO FIRE A PROBE!</text>
+  <rect x="0" y="0" width="900" height="496" fill="url(#scanlines)"/>
+</svg>
