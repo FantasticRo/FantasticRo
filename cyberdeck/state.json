@@ -1,10 +1,10 @@
 {
   "game": "zero-day-strike",
   "run": 1,
-  "turn": 1,
+  "turn": 2,
   "status": "HUNTING",
-  "shots": 0,
-  "hits": 0,
+  "shots": 1,
+  "hits": 1,
   "total_segments": 11,
   "sunk_chains": [],
   "modules": [],
@@ -49,15 +49,19 @@
     "G2": {
       "kind": "miss",
       "adj": 1
+    },
+    "C3": {
+      "kind": "hit",
+      "chain": "SQLI-WORM"
     }
   },
-  "last_coord": "",
+  "last_coord": "C3",
   "last_actor": "FantasticRo",
   "fleet_blob": "TmRQ1Pvb0RS+yYRnRR7C4jvDotOEpt2NgoOu7OQ8ZGFxah7YvcPJZb3JmmVKYKPEfIPszMPy4duskrb06lg9LDk9NIi91clww66LVEQ3o859zbqdoJ3uscfjzYjqMiticHEVyffb0QXZrrtGDDntwjvVovSkkZjVyMLxtKRtKzROPTOJvdXJd8Cu+gspeqP6ZMP7nYismMPI8sWUgTNeQUdSUJG9lY5Ykvi+C1J+rYV0gOTKja2Yw8jvxI3qMittcHMezr3DsBS2v/QFSg+1hUSSrMTDod7b0IPHi5pYJF5cSVCRvZWOWJL4vgtSfq2FdIDkyo2tmMPI48GL6jIrbXBzHs69w7AUt730BUoOs4VEkt0=",
   "log": [
-    "BOARD #001 ONLINE: 7X7 ZERO-DAY STRIKE.",
     "BOOT SCAN @ D1 CLEARED 10 SAFE NODES.",
-    "CLICK ANY COORDINATE BELOW TO FIRE A PROBE!"
+    "CLICK ANY COORDINATE BELOW TO FIRE A PROBE!",
+    "DIRECT HIT! @FANTASTICRO STRUCK ZERO-DAY @ C3 (1/2 SEGMENT)!"
   ],
   "ui_log": [
     {
@@ -73,14 +77,28 @@
       "coord": "D1",
       "type": "boot",
       "text": "10 safe cells cleared"
+    },
+    {
+      "n": 1,
+      "op": "@FantasticRo",
+      "coord": "C3",
+      "type": "hit",
+      "text": "SQLI-WORM 1/2"
     }
   ],
-  "recent_moves": [],
+  "recent_moves": [
+    {
+      "turn": "1",
+      "coord": "C3",
+      "result": "HIT!",
+      "actor": "FantasticRo"
+    }
+  ],
   "leaderboard": {
     "FantasticRo": {
-      "hits": 0,
+      "hits": 1,
       "sinks": 0,
-      "probes": 3
+      "probes": 4
     }
   }
 }
