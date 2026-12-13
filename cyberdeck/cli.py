@@ -35,9 +35,13 @@ START_MARKER = "<!-- CYBERDECK-GAME:START -->"
 END_MARKER = "<!-- CYBERDECK-GAME:END -->"
 
 STATE_PATH = REPO_ROOT / "cyberdeck" / "state.json"
-SVG_PATH = REPO_ROOT / "cyberdeck-board.svg"
+BOARDS_DIR = REPO_ROOT / "cyberdeck" / "boards"
 README_PATH = REPO_ROOT / "README.md"
 DEFAULT_REPO = "FantasticRo/FantasticRo"
+
+
+def board_filename(state: dict[str, Any]) -> str:
+    return f"board-r{int(state['run'])}-t{int(state['turn'])}.svg"
 
 
 def issue_link(repo: str, cmd: str, run_num: int, turn_num: int, label: str, enabled: bool = True) -> str:
@@ -60,8 +64,9 @@ def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -
     sec_num = int(state["sector"])
     valid = get_valid_commands(state)
 
-    # Zero-stale-cache trick: append ?run=X&turn=Y query param to relative SVG image URL
-    board_img = f"![Cyberdeck Vulnerability Run](./cyberdeck-board.svg?run={run_num}&turn={turn_num})"
+    # Zero-stale-cache fix: unique per-turn SVG filename so GitHub's 302 redirect
+    # to raw.githubusercontent.com (which strips query params and caches 300s) is always a cache MISS.
+    board_img = f"![Cyberdeck Vulnerability Run](./cyberdeck/boards/{board_filename(state)})"
 
     # Movement links (exact [N] [S] [E] [W] mapping)
     n_lnk = issue_link(repo, "N", run_num, turn_num, "N", valid["N"])
@@ -145,7 +150,16 @@ def build_readme_game_section(state: dict[str, Any], repo: str = DEFAULT_REPO) -
 
 def sync_files(state: dict[str, Any], repo: str = DEFAULT_REPO) -> None:
     save_state(STATE_PATH, state)
-    SVG_PATH.write_text(render_board_svg(state), encoding="utf-8")
+    BOARDS_DIR.mkdir(parents=True, exist_ok=True)
+    target_svg = BOARDS_DIR / board_filename(state)
+    # Prune older board-*.svg files so only the active turn's SVG lives in the tree
+    for old_svg in BOARDS_DIR.glob("board-*.svg"):
+        if old_svg != target_svg:
+            old_svg.unlink()
+    legacy_root_svg = REPO_ROOT / "cyberdeck-board.svg"
+    if legacy_root_svg.exists():
+        legacy_root_svg.unlink()
+    target_svg.write_text(render_board_svg(state), encoding="utf-8")
 
     readme_text = README_PATH.read_text(encoding="utf-8")
     game_block = build_readme_game_section(state, repo=repo)
