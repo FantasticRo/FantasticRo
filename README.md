@@ -12,7 +12,7 @@ https://fantasticro.github.io/ChromeCollateral/Week%20in%20review/
 - **Studbook:** pedigree and studbook records for breeders. Lineage that stays correct across generations.
 - **Caliburn:** tooling for concentrated-liquidity LPs. Ranges, rebalancing and P&L, computed the same way every time.
 - **Local agent rig:** Hermes Agent on LM Studio, running on my own GPUs. A small router model in front of a 9B workhorse.
-- **Upstream:** [XrmToolBox](https://github.com/MscrmTools/XrmToolBox) (the community toolbox for Dynamics 365 and Dataverse) and [Salesforce Inspector Reloaded](https://github.com/tprouvot/Salesforce-Inspector-reloaded) (the Chrome extension for Salesforce org inspection and data operations). I fix the tools I use.
+- **Upstream:** [XrmToolBox](https://github.com/MscrmTools/XrmToolBox) (the community toolbox for Dynamics 365 and Dataverse). I fix the tools I use.
 
 <sub>Most commits in these repos are written by agents I direct. I write the spec, set the guardrails, and own what merges.</sub>
 
