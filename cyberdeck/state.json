@@ -1,9 +1,9 @@
 {
   "game": "zero-day-strike",
   "run": 1,
-  "turn": 7,
+  "turn": 8,
   "status": "HUNTING",
-  "shots": 6,
+  "shots": 7,
   "hits": 2,
   "total_segments": 11,
   "sunk_chains": [
@@ -77,24 +77,21 @@
     "C4": {
       "kind": "sunk",
       "chain": "SQLI-WORM"
+    },
+    "D4": {
+      "kind": "miss",
+      "adj": 2
     }
   },
-  "last_coord": "C4",
+  "last_coord": "D4",
   "last_actor": "FantasticRo",
   "fleet_blob": "TmRQ1Pvb0RS+yYRnRR7C4jvDotOEpt2NgoOu7OQ8ZGFxah7YvcPJZb3JmmVKYKPEfIPszMPy4duskrb06lg9LDk9NIi91clww66LVEQ3o859zbqdoJ3uscfjzYjqMiticHEVyffb0QXZrrtGDDntwjvVovSkkZjVyMLxtKRtKzROPTOJvdXJd8Cu+gspeqP6ZMP7nYismMPI8sWUgTNeQUdSUJG9lY5Ykvi+C1J+rYV0gOTKja2Yw8jvxI3qMittcHMezr3DsBS2v/QFSg+1hUSSrMTDod7b0IPHi5pYJF5cSVCRvZWOWJL4vgtSfq2FdIDkyo2tmMPI48GL6jIrbXBzHs69w7AUt730BUoOs4VEkt0=",
   "log": [
-    "@FANTASTICRO PROBED G3 -> RADAR DETECTS 2 ADJACENT VULN(S).",
     "@FANTASTICRO PROBED B3 -> RADAR DETECTS 4 ADJACENT VULN(S).",
-    "@FANTASTICRO PATCHED SQLI-WORM (2X) @ C4! [NPU] EQUIPPED!"
+    "@FANTASTICRO PATCHED SQLI-WORM (2X) @ C4! [NPU] EQUIPPED!",
+    "@FANTASTICRO PROBED D4 -> RADAR DETECTS 2 ADJACENT VULN(S)."
   ],
   "ui_log": [
-    {
-      "n": 1,
-      "op": "@FantasticRo",
-      "coord": "C3",
-      "type": "hit",
-      "text": "SQLI-WORM 1/2"
-    },
     {
       "n": 2,
       "op": "@FantasticRo",
@@ -129,9 +126,22 @@
       "coord": "C4",
       "type": "patch",
       "text": "SQLI-WORM, NPU installed"
+    },
+    {
+      "n": 7,
+      "op": "@FantasticRo",
+      "coord": "D4",
+      "type": "miss",
+      "text": "2 adjacent zero-days"
     }
   ],
   "recent_moves": [
+    {
+      "turn": "7",
+      "coord": "D4",
+      "result": "RADAR [2]",
+      "actor": "FantasticRo"
+    },
     {
       "turn": "6",
       "coord": "C4",
@@ -161,19 +171,13 @@
       "coord": "D3",
       "result": "RADAR [2]",
       "actor": "FantasticRo"
-    },
-    {
-      "turn": "1",
-      "coord": "C3",
-      "result": "HIT!",
-      "actor": "FantasticRo"
     }
   ],
   "leaderboard": {
     "FantasticRo": {
       "hits": 2,
       "sinks": 1,
-      "probes": 9
+      "probes": 10
     }
   }
 }
